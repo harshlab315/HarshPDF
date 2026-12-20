@@ -31,6 +31,7 @@
 .row input,.row select{padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;font-weight:600;background:#fff;width:100%;font-size:14px}
 @media(max-width:600px){.row{grid-template-columns:1fr}.wrap{padding:8px}.book{padding:12px}}
 .btn-green{width:100%;background:#16a34a;color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.btn-green:disabled{opacity:.6;cursor:wait}
 .btn-outline{width:100%;background:#fff;color:#0f172a;border:1.5px solid #cbd5e1;padding:12px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px}
 .hidden{display:none!important}
 .sec{max-width:700px;margin:24px auto;padding:0 10px;width:100%}
@@ -169,7 +170,7 @@ relT:"Related Tools",rel1:"Resize Photo",rel2:"Image Compressor",rel3:"Passport 
 footP:"Offline-first toolkit. Files stay on your device. No watermark, free forever.",pop:"POPULAR TOOLS",pop1:"Compressor",pop2:"Resize Photo",pop3:"JPG to PDF",pop4:"Passport Photo",pop5:"Merge PDF",
 legalT:"LEGAL & TRUST",legal1:"Privacy Policy",legal2:"Terms & Conditions",legal3:"Disclaimer",legal4:"About Us",legal5:"Contact",
 whyFT:"WHY KAAGAZPRO?",whyF:"✔ Exact KB<br>✔ Fast & Private<br>✔ Mobile Friendly<br>✔ Free Forever",copy:"© 2026 KaagazPro • Private by design • Made for Bharat",
-alert1:"Please select a photo first",alert2:"Please enter a value between 5 KB to 2000 KB",processing:"Photo is compressing, please wait...",processing2:"Processing: ",success:"Completed successfully. Your photo is ready in ",origTxt:"Original Size: ",noteOk:"Your photo is ready in exact target size. It is safe for form upload."
+alert1:"Please select a photo first",alert2:"Please enter a value between 5 KB to 2000 KB",processing:"Photo is compressing, please wait...",processing2:"Processing: ",success:"Completed successfully. Your photo is ready in ",origTxt:"Original Size: ",noteOk:"Your photo is ready in exact target size. It is safe for form upload.",wait:"⏳ Please Wait...",photoErr:"Photo could not be opened. Please choose another photo."
 },
 hi:{
 allTools:"सभी टूल्स",menu:"मेनू",mHome:"होम",mAbout:"हमारे बारे में",mContact:"संपर्क करें",mPrivacy:"गोपनीयता",mTerms:"शर्तें",mDisclaimer:"अस्वीकरण",
@@ -183,7 +184,7 @@ relT:"संबंधित टूल्स",rel1:"फोटो रीसाइ�
 footP:"ऑफ़लाइन-फर्स्ट टूलकिट। फ़ाइलें आपके डिवाइस में ही रहती हैं। कोई वॉटरमार्क नहीं, हमेशा निःशुल्क।",pop:"लोकप्रिय टूल्स",pop1:"कंप्रेसर",pop2:"फोटो रीसाइज़",pop3:"JPG से PDF",pop4:"पासपोर्ट फोटो",pop5:"PDF मर्ज करें",
 legalT:"कानूनी और विश्वास",legal1:"गोपनीयता नीति",legal2:"नियम और शर्तें",legal3:"अस्वीकरण",legal4:"हमारे बारे में",legal5:"संपर्क करें",
 whyFT:"कागज़प्रो क्यों?",whyF:"✔ सटीक KB<br>✔ तेज़ और निजी<br>✔ मोबाइल फ्रेंडली<br>✔ हमेशा निःशुल्क",copy:"© 2026 KaagazPro • निजता के लिए डिज़ाइन किया गया • भारत के लिए निर्मित",
-alert1:"कृपया पहले फोटो चुनें",alert2:"कृपया 5 KB से 2000 KB के बीच मान डालें",processing:"फोटो कंप्रेस हो रही है, कृपया प्रतीक्षा करें...",processing2:"प्रोसेस हो रहा है: ",success:"सफलतापूर्वक संपन्न हुआ। आपकी फोटो ",origTxt:"मूल साइज़: ",noteOk:"आपकी फोटो सटीक टारगेट साइज़ में तैयार है। फॉर्म में अपलोड के लिए सुरक्षित है।"
+alert1:"कृपया पहले फोटो चुनें",alert2:"कृपया 5 KB से 2000 KB के बीच मान डालें",processing:"फोटो कंप्रेस हो रही है, कृपया प्रतीक्षा करें...",processing2:"प्रोसेस हो रहा है: ",success:"सफलतापूर्वक संपन्न हुआ। आपकी फोटो ",origTxt:"मूल साइज़: ",noteOk:"आपकी फोटो सटीक टारगेट साइज़ में तैयार है। फॉर्म में अपलोड के लिए सुरक्षित है।",wait:"⏳ कृपया प्रतीक्षा करें...",photoErr:"फोटो खुल नहीं पाई। कृपया दूसरी फोटो चुनें।"
 }
 };
 function apply(){
@@ -205,7 +206,6 @@ document.getElementById('openRight').onclick=()=>rd.style.display='block';
 document.getElementById('closeRight').onclick=()=>rd.style.display='none';
 rd.onclick=e=>{if(e.target.id==='rightDrawer')rd.style.display='none'};
 
-// --- COMPRESSOR LOGIC ---
 let selectedFile=null, lastBlob=null, lastExt='jpg', lastKB=50;
 let targetInput=document.getElementById('targetKB'), slider=document.getElementById('kbSlider');
 let kbBtns=document.querySelectorAll('#kbBtns button');
@@ -227,54 +227,68 @@ async function compressPhoto(){
   if(!selectedFile) return showError(dict[cur].alert1);
   let targetKB=parseInt(targetInput.value);
   if(!targetKB || targetKB<5 || targetKB>2000) return showError(dict[cur].alert2);
-  let format=document.getElementById('outFormat').value;
-  let manualW=parseInt(document.getElementById('manualWidth').value);
-  let mime=format==='png'?'image/png':format==='webp'?'image/webp':'image/jpeg';
-  let ext=format==='png'?'png':format==='webp'?'webp':'jpg';
-  lastExt=ext; lastKB=targetKB;
-  document.getElementById('info').innerText=dict[cur].processing;
-  let img=new Image(); img.src=URL.createObjectURL(selectedFile); await new Promise(r=>img.onload=r);
-  let canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
-  let w=img.width, h=img.height;
-  if(manualW && manualW>50){ let ratio=manualW/w; w=manualW; h=Math.round(h*ratio); }
-  else { let maxSide=1600; if(w>maxSide||h>maxSide){ let ratio=Math.min(maxSide/w,maxSide/h); w=Math.round(w*ratio); h=Math.round(h*ratio); } }
-  let blob=null, finalKB=0;
-  for(let round=0; round<30; round++){
+  let btn=document.getElementById('compressBtn');
+  btn.disabled=true; btn.innerHTML=dict[cur].wait;
+  try{
+    let format=document.getElementById('outFormat').value;
+    let manualW=parseInt(document.getElementById('manualWidth').value);
+    let mime=format==='png'?'image/png':format==='webp'?'image/webp':'image/jpeg';
+    let ext=format==='png'?'png':format==='webp'?'webp':'jpg';
+    lastExt=ext; lastKB=targetKB;
+    document.getElementById('info').innerText=dict[cur].processing;
+    let bitmap;
+    try{ bitmap=await createImageBitmap(selectedFile); }
+    catch(e){
+      let img=new Image(); img.src=URL.createObjectURL(selectedFile);
+      await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; });
+      bitmap=img;
+    }
+    let w=bitmap.width, h=bitmap.height;
+    if(manualW && manualW>50){ let ratio=manualW/w; w=manualW; h=Math.round(h*ratio); }
+    else { let maxSide=1200; if(w>maxSide||h>maxSide){ let ratio=Math.min(maxSide/w,maxSide/h); w=Math.round(w*ratio); h=Math.round(h*ratio); } }
+    let canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
     canvas.width=w; canvas.height=h;
-    if(mime==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); } else { ctx.clearRect(0,0,w,h); }
-    ctx.drawImage(img,0,0,w,h);
+    if(mime==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); }
+    ctx.drawImage(bitmap,0,0,w,h);
     let low=0.05, high=0.95, bestBlob=null;
-    for(let q=0; q<8; q++){
+    for(let q=0; q<7; q++){
       let mid=(low+high)/2;
       let testBlob=await new Promise(r=>canvas.toBlob(r,mime,mid));
       if(!testBlob) break;
       if(testBlob.size/1024<=targetKB){ bestBlob=testBlob; low=mid; } else { high=mid; }
     }
-    blob=bestBlob||await new Promise(r=>canvas.toBlob(r,mime,0.05));
-    finalKB=Math.round(blob.size/1024);
-    document.getElementById('info').innerText=dict[cur].processing2+finalKB+' KB (Target: '+targetKB+' KB)';
-    if(finalKB<=targetKB && finalKB>=targetKB*0.80) break;
-    if(finalKB<=targetKB) break;
-    w=Math.round(w*0.85); h=Math.round(h*0.85); if(w<80) break;
-  }
-  lastBlob=blob;
-  let origKB=Math.round(selectedFile.size/1024);
-  document.getElementById('compPerc').textContent=origKB+' → '+finalKB+' KB';
-  document.getElementById('origShow').textContent=origKB+' KB';
-  document.getElementById('newShow').textContent=finalKB+' KB';
-  document.getElementById('dimShow').textContent=w+' x '+h+' px';
-  document.getElementById('origSize').textContent=origKB+' KB';
-  document.getElementById('newSize').textContent=finalKB+' KB';
-  document.getElementById('savedSize').textContent=Math.max(0,Math.round((1-finalKB/origKB)*100))+'%';
-  let note=document.getElementById('compNote'); note.style.display='block'; note.innerHTML='<b>'+dict[cur].noteOk+'</b>';
-  document.getElementById('compResults').classList.add('show');
-  document.getElementById('info').innerText=dict[cur].success+finalKB+' KB'+(cur==='hi'?' में तैयार है।':' is ready.');
-  document.getElementById('compResults').scrollIntoView({behavior:'smooth'});
-  downloadBlob();
+    if(!bestBlob || bestBlob.size/1024>targetKB){
+      w=Math.round(w*0.7); h=Math.round(h*0.7);
+      canvas.width=w; canvas.height=h;
+      if(mime==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); }
+      ctx.drawImage(bitmap,0,0,w,h);
+      bestBlob=await new Promise(r=>canvas.toBlob(r,mime,0.75));
+    }
+    let blob=bestBlob;
+    let finalKB=Math.round(blob.size/1024);
+    lastBlob=blob;
+    let origKB=Math.round(selectedFile.size/1024);
+    document.getElementById('compPerc').textContent=origKB+' → '+finalKB+' KB';
+    document.getElementById('origShow').textContent=origKB+' KB';
+    document.getElementById('newShow').textContent=finalKB+' KB';
+    document.getElementById('dimShow').textContent=w+' x '+h+' px';
+    document.getElementById('origSize').textContent=origKB+' KB';
+    document.getElementById('newSize').textContent=finalKB+' KB';
+    document.getElementById('savedSize').textContent=Math.max(0,Math.round((1-finalKB/origKB)*100))+'%';
+    let note=document.getElementById('compNote'); note.style.display='block'; note.innerHTML='<b>'+dict[cur].noteOk+'</b>';
+    document.getElementById('compResults').classList.add('show');
+    document.getElementById('info').innerText=dict[cur].success+finalKB+' KB'+(cur==='hi'?' में तैयार है।':' is ready.');
+    document.getElementById('compResults').scrollIntoView({behavior:'smooth'});
+    downloadBlob();
+  }catch(e){ showError(dict[cur].photoErr); }
+  btn.disabled=false; btn.innerHTML=dict[cur].btn;
 }
 function downloadBlob(){
   if(!lastBlob) return;
-  let a=document.createElement('a'); a.href=URL.createObjectURL(lastBlob); a.download='kaagazpro-'+lastKB+'KB.'+lastExt; a.click();
+  let url=URL.createObjectURL(lastBlob);
+  let a=document.createElement('a'); a.href=url; a.download='kaagazpro-'+lastKB+'KB.'+lastExt;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 document.getElementById('compressBtn').addEventListener('click', compressPhoto);
 document.getElementById('downloadAgain').addEventListener('click', downloadBlob);
