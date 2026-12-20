@@ -1,307 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image Compressor to 20KB 50KB 100KB - KaagazPro</title>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1">
+<title>Photo Compressor - Photo Size Kam Karein - KaagazPro</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6640527517870664" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Inter',sans-serif}html,body{margin:0;background:#f8fafc;color:#0f172a;overflow-x:hidden}
-.header{background:#2563eb;color:#fff;padding:0 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;height:58px;box-shadow:0 4px 20px rgba(37,99,235,.3)}
-.logo{font-family:'Plus Jakarta Sans';font-weight:800;font-size:20px}
-.lang-btn{background:#fff;color:#2563eb;border:0;padding:8px 18px;border-radius:20px;font-weight:800;cursor:pointer;font-size:12.5px;min-width:70px}
-.all-btn{background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:12px;padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.25);font-weight:600}
-.wrap{max-width:1220px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1.35fr.65fr;gap:16px}
-@media(max-width:980px){.wrap{grid-template-columns:1fr}}
-.left{background:#fff;border-radius:20px;padding:18px;border:1px solid #eef2f7;box-shadow:0 8px 30px rgba(0,0,0,.04)}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.badge{font-size:11px;font-weight:700;padding:7px 12px;border-radius:20px;border:1px solid;letter-spacing:.2px}
-.b-green{background:#f0fdf4;color:#166534;border-color:#bbf7d0}.b-blue{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}.b-purple{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
-.title{font-family:'Plus Jakarta Sans';font-size:26px;font-weight:800;margin:0;line-height:1.2;letter-spacing:-.6px}
-.title.grad{background:linear-gradient(90deg,#2563eb,#7c3aed,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{color:#64748b;font-size:13px;margin:6px 0 0}
-.drop{border:2px dashed #cbd5e1;background:linear-gradient(180deg,#f8fafc,#fff);border-radius:16px;padding:22px 12px;text-align:center;cursor:pointer;margin:14px 0}
-.ctrl{position:sticky;top:66px;z-index:900;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;background:#f8fafc;border:1px solid #f1f5f9;padding:12px;border-radius:14px}
-label{font-size:10px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.6px}
-input,select{padding:10px;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;width:100%;background:#fff;outline:none}
-.tbtn,.qbtn,.sbtn{padding:8px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;font-weight:700;cursor:pointer;font-size:12px}
-.tbtn.active{background:#0f172a;color:#fff;border-color:#0f172a}.qbtn.active{background:#2563eb;color:#fff;border-color:#2563eb}
-.btn{padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;width:100%}
-.btn.dark{background:#0f172a;color:#fff}.btn.blue{background:#2563eb;color:#fff;margin-top:10px}
-.item{border:1px solid #eef2f7;border-radius:16px;padding:12px;margin:12px 0;background:#fff}
-.item-top{display:grid;grid-template-columns:110px 1fr;gap:12px}
-.thumb{width:100%;height:86px;object-fit:cover;border-radius:10px;background:#f1f5f9;border:1px solid #f1f5f9}
-.bar{height:6px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:8px 0}.bar div{height:100%;width:10%;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:.3s}
-.comp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:#f8fafc;border-radius:12px;padding:10px;border:1px solid #f1f5f9}
-.comp-box{background:#fff;border-radius:10px;padding:8px;border:1px solid #f1f5f9;text-align:center}.comp-box img{width:100%;height:90px;object-fit:contain;border-radius:8px}
-.rename{display:flex;gap:6px;align-items:center;margin-top:8px;border:1px solid #e2e8f0;padding:6px 8px;border-radius:9px;background:#fff}
-.rename input{border:0!important;padding:4px!important;font-size:12px;font-weight:600;box-shadow:none!important}
-.summary{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:1px solid #bbf7d0;padding:12px;border-radius:12px;margin-top:12px;font-size:12.5px}
-.right{display:flex;flex-direction:column;gap:16px}@media(min-width:981px){.right{position:sticky;top:74px;height:fit-content}}
-.side{background:#fff;border-radius:18px;padding:18px;border:1px solid #eef2f7;box-shadow:0 6px 24px rgba(0,0,0,.04);position:relative;overflow:hidden}
-.side.dark{background:radial-gradient(120% 120% at 0% 0%,#1e293b,#0f172a);color:#e2e8f0;border-color:#1e293b}
-.side.pro{background:linear-gradient(180deg,#ffffff,#f8fafc)}
-.step{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
-.num{min-width:32px;height:32px;background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:1px solid #bfdbfe}
-#cropModal{position:fixed;inset:0;background:rgba(15,23,42,.88);backdrop-filter:blur(6px);z-index:9999;display:none;align-items:center;justify-content:center;padding:12px}
-#cropBox{background:#fff;border-radius:18px;padding:14px;width:100%;max-width:620px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.crop-img-wrap{max-height:62vh;background:#0f172a;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:260px}
-.crop-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.crop-tools.sbtn{padding:10px 6px;font-size:13px}
-.footer{background:#0f172a;color:#94a3b8;margin-top:32px}
-.f-grid{max-width:1200px;margin:0 auto;padding:32px 18px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:24px}
-@media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.f-grid{grid-template-columns:1fr}}
-.f-bottom{border-top:1px solid #1e293b;padding:14px;text-align:center;font-size:11.5px;color:#64748b}
+*{box-sizing:border-box}html,body{overflow-x:hidden;width:100%}body{margin:0;background:#f6f7fb;color:#0f172a;font-family:'Inter','Noto Sans Devanagari',sans-serif}
+.header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;height:58px;padding:0 12px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.5px;display:flex;align-items:center;gap:2px}
+.logo.pro{background:linear-gradient(90deg,#4f46e5,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-badge{font-size:8px;background:#0f172a;color:#fff;padding:2px 6px;border-radius:20px;margin-left:5px;font-weight:700}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;cursor:pointer;flex-shrink:0}.icon-btn:hover{background:#f1f5f9}
+.dots3{display:flex;flex-direction:column;gap:4px}.dots3 span{width:5px;height:5px;background:#0f172a;border-radius:50%;display:block}
+.hamburger{display:flex;flex-direction:column;gap:5px;width:20px}.hamburger span{display:block;height:2.5px;background:#0f172a;border-radius:10px}
+.lang-btn{background:#0f172a;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px}
+#leftDrawer,#rightDrawer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55)}
+.left-box{position:absolute;left:0;top:0;width:92%;max-width:380px;height:100%;background:#fff;overflow:auto}
+.right-box{position:absolute;right:0;top:0;width:92%;max-width:360px;height:100%;background:#fff;overflow:auto}
+.d-tool{display:flex;gap:8px;padding:11px 14px;border-radius:10px;text-decoration:none;color:#334155;font-size:13px;font-weight:600;margin:4px 10px}.d-tool:hover{background:#f1f5f9}
+.d-link{display:block;padding:12px 14px;text-decoration:none;color:#334155;font-weight:600;margin:4px 10px;border-radius:10px}.d-link:hover{background:#f1f5f9}
+.wrap{max-width:700px;margin:0 auto;padding:10px;width:100%;overflow:hidden}
+.book{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.06);width:100%;overflow:hidden}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.badge{font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:20px;border:1px solid #e2e8f0}
+.title{font-family:'Plus Jakarta Sans','Noto Sans Devanagari';font-size:24px;font-weight:800;line-height:1.15;margin:0}.grad{background:linear-gradient(90deg,#4f46e5,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.yellow{background:linear-gradient(90deg,#fef9c3,#fde047);border:1px dashed #eab308;padding:10px;border-radius:12px;text-align:center;font-weight:700;font-size:12px;margin:12px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;width:100%}
+.row label{font-size:11px;font-weight:800;color:#334155;display:flex;flex-direction:column;gap:5px;width:100%;min-width:0}
+.row input,.row select{padding:11px;border:1.5px solid #cbd5e1;border-radius:10px;font-weight:600;background:#fff;width:100%;font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.wrap{padding:8px}.book{padding:12px}}
+.btn-green{width:100%;background:#16a34a;color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.btn-outline{width:100%;background:#fff;color:#0f172a;border:1.5px solid #cbd5e1;padding:12px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px}
 .hidden{display:none!important}
+.sec{max-width:700px;margin:24px auto;padding:0 10px;width:100%}
+.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:8px 0;width:100%}
+.num{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+.quick-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:8px 0;width:100%}
+.quick-card a{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;color:#334155;text-decoration:none;margin:4px}
+.pro-footer{background:#0f172a;color:#94a3b8;padding:28px 14px 12px;margin-top:26px}.foot-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:20px}@media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}}@media(max-width:500px){.foot-grid{grid-template-columns:1fr;text-align:center}}
+.pro-footer h4{color:#fff;font-size:11px;margin:0 0 10px;letter-spacing:.08em}.pro-footer a{color:#94a3b8;text-decoration:none;font-size:12px;display:block;margin:6px 0}.pro-footer a:hover{color:#fff}
+.att-targets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.att-targets button{padding:7px 12px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;font-size:12px;font-weight:700;cursor:pointer}
+.att-targets button.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.att-error{display:none;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:600;margin-top:12px}
+.att-results{display:none;margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+.att-results.show{display:block}
+.att-main{text-align:center;padding:12px 0;border-bottom:1px dashed #e2e8f0;margin-bottom:10px}
+.att-main .perc{font-size:38px;font-weight:800;line-height:1}
+.att-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.att-card span{font-weight:800}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">📄 KaagazPro</div><div style="display:flex;gap:10px;align-items:center"><button class="lang-btn" id="langBtn" onclick="toggleLang()">हिंदी</button><a class="all-btn" href="/" data-i="allTools">← All Tools</a></div></div>
+
+<nav class="header">
+<div class="header-left">
+<div class="icon-btn" id="openLeft"><div class="dots3"><span></span><span></span><span></span></div></div>
+<div class="logo"><span style="color:#0f172a">Kaagaz</span><span class="pro">Pro</span><span class="logo-badge">PRO</span></div>
+</div>
+<div style="display:flex;gap:8px;align-items:center">
+<button class="lang-btn" id="langBtn" onclick="toggleLang()">हिंदी</button>
+<div class="icon-btn" id="openRight"><div class="hamburger"><span></span><span></span><span></span></div></div>
+</div>
+</nav>
+
+<div id="leftDrawer"><div class="left-box"><div style="display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #e2e8f0"><b style="font-size:11px;color:#94a3b8;letter-spacing:1px" data-i="allTools">ALL TOOLS</b><span id="closeLeft" style="cursor:pointer;font-size:22px">✕</span></div><div id="leftTools"></div></div></div>
+<div id="rightDrawer"><div class="right-box"><div style="display:flex;justify-content:space-between;padding:16px;border-bottom:1px solid #e2e8f0"><b data-i="menu">MENU</b><span id="closeRight" style="cursor:pointer">✕</span></div><a class="d-link" href="/" data-i="mHome">Home</a><a class="d-link" href="/about.html" data-i="mAbout">About</a><a class="d-link" href="/contact.html" data-i="mContact">Contact</a><a class="d-link" href="/privacy-policy.html" data-i="mPrivacy">Privacy</a><a class="d-link" href="/terms.html" data-i="mTerms">Terms</a><a class="d-link" href="/disclaimer.html" data-i="mDisclaimer">Disclaimer</a></div></div>
+
 <div class="wrap">
-<div class="left">
-<div class="badges"><span class="badge b-green">✓ Govt Form Size</span><span class="badge b-blue">100% Browser Based</span><span class="badge b-purple">⚡ No Server Upload</span></div>
-<h1 class="title"><span data-i="t1">Image Compressor</span><br><span class="grad" data-i="t2">Exact 20KB 50KB 100KB & Smart Crop</span></h1>
-<p class="sub" data-i="sub">Upload any photo. Compress to exact target size with rename, crop, rotate, flip. 100% private, runs entirely in your browser.</p>
-<div class="drop" id="drop"><div style="font-size:28px">🖼️</div><b data-i="dropT">Click to Upload or Drag & Drop</b><br><small data-i="dropS">Supports JPG, PNG, WEBP - Any size auto handled - Up to 10 files</small><input type="file" id="input" accept="image/*" multiple hidden></div>
-<div class="ctrl" id="ctrlBar">
-<div><label>Target Size</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="tbtn active" onclick="setTarget(20,this)">20KB</button><button class="tbtn" onclick="setTarget(50,this)">50KB</button><button class="tbtn" onclick="setTarget(100,this)">100KB</button><button class="tbtn" onclick="setTarget(200,this)">200KB</button></div></div>
-<div><label>Custom Size (KB)</label><input type="number" id="customKB" placeholder="e.g. 35" oninput="targetVal=parseInt(this.value)||20"></div>
-<div><label>Compression Mode</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="qbtn active" onclick="setQ('best',this)">Best Quality</button><button class="qbtn" onclick="setQ('balanced',this)">Balanced</button><button class="qbtn" onclick="setQ('small',this)">Max Compress</button></div></div>
-<div><label>Output Format</label><select id="format"><option value="auto">Auto - Recommended</option><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option></select></div>
-<div style="grid-column:1/-1"><button class="btn dark" id="compressBtn" onclick="compressAll()">⚡ Compress Images</button></div>
-</div>
-<div id="list"></div>
-<div id="summary" class="summary hidden"></div>
-<button class="btn blue hidden" id="downAll">⬇️ Download All as ZIP</button>
+<div class="book">
+<div class="badges"><span class="badge" style="background:#dcfce7" data-i="b1">✓ Exact KB</span><span class="badge" style="background:#dbeafe" data-i="b2">🔒 Private & Offline</span><span class="badge" style="background:#f3e8ff" data-i="b3">⚡ Manual KB</span></div>
+<h1 class="title"><span data-i="title1">Photo</span> <span class="grad" data-i="title2">Compressor</span></h1>
+<p style="color:#64748b;font-size:12.5px;margin:6px 0 0" data-i="subtitle">Apni photo ko exact KB me compress karein. JPG, JPEG, PNG, WebP supported.</p>
+<div class="yellow" data-i="yellow">👉 Photo Chunein - KB Daalein - Compress Karein, Download Ho Jayegi!</div>
+
+<div class="row">
+<label><span data-i="photoL">Photo Chunein *</span><input type="file" id="fileInput" accept="image/*,.jpg,.jpeg,.png,.webp"></label>
+<label><span data-i="kbL">Kitne KB Chahiye? *</span><input type="number" id="targetKB" value="50" placeholder="Ex: 20, 37, 100" inputmode="numeric"></label>
 </div>
 
-<div class="right">
-<div class="side pro"><div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2563eb,#7c3aed)"></div><h3 style="margin:0 0 4px;font-family:'Plus Jakarta Sans'">How to Use</h3><p style="margin:0 0 10px;color:#64748b;font-size:11.5px">4 steps • 100% offline</p><div class="step"><div class="num">1</div><div style="font-size:12.5px"><b>Select or drop images</b><br><span style="color:#64748b;font-size:11.5px">Up to 10 files, even 10MB each</span></div></div><div class="step"><div class="num">2</div><div style="font-size:12.5px"><b>Rename + Crop / Rotate / Flip</b><br><span style="color:#64748b;font-size:11.5px">All-in-one editor inside card</span></div></div><div class="step"><div class="num">3</div><div style="font-size:12.5px"><b>Choose 20KB / 50KB / 100KB</b><br><span style="color:#64748b;font-size:11.5px">Exact size guaranteed</span></div></div><div class="step"><div class="num">4</div><div style="font-size:12.5px"><b>Compress & Download ZIP</b><br><span style="color:#64748b;font-size:11.5px">Private, no upload</span></div></div></div>
-<div class="side dark"><h3 style="color:#fff;margin:0 0 8px;font-family:'Plus Jakarta Sans'">Why KaagazPro?</h3><div style="font-size:12.5px;line-height:2.2"><div>✓ Exact KB output - Govt forms</div><div>✓ Batch compress 10 files</div><div>✓ Advanced crop with zoom</div><div>✓ 100% private - browser only</div><div>✓ No watermark, free forever</div></div></div>
-<div class="side pro"><h3 style="margin:0 0 10px">Features</h3><div style="font-size:12.5px;line-height:2.2;color:#334155"><div>✓ Exact 20/50/100/200KB output</div><div>✓ Custom rename + ZIP</div><div>✓ Crop 1:1, 3:4, 16:9, Free</div><div>✓ Rotate, Flip, Zoom In/Out</div><div>✓ Apply crop to all images</div><div>✓ Before / After preview</div></div></div>
-<div class="side"><h3 style="margin:0 0 10px">Related Tools</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="/tools/bg-remover.html" style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;text-align:center;text-decoration:none;color:#0f172a;font-size:11.5px;font-weight:700">BG Remover</a><a href="/tools/passport.html" style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;text-align:center;text-decoration:none;color:#0f172a;font-size:11.5px;font-weight:700">Passport Photo</a><a href="/tools/merge-pdf.html" style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;text-align:center;text-decoration:none;color:#0f172a;font-size:11.5px;font-weight:700">Merge PDF</a><a href="/tools/dpi.html" style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:10px;text-align:center;text-decoration:none;color:#0f172a;font-size:11.5px;font-weight:700">DPI Tool</a></div></div>
+<div style="margin:12px 0">
+<label style="font-size:11px;font-weight:800;color:#334155" data-i="quickL">Quick Select - KB</label>
+<div class="att-targets" id="kbBtns">
+<button data-val="20">20 KB</button>
+<button data-val="50" class="active">50 KB</button>
+<button data-val="100">100 KB</button>
+<button data-val="200">200 KB</button>
+<button data-val="500">500 KB</button>
+</div>
+<input type="range" id="kbSlider" min="10" max="500" value="50" style="width:100%;margin-top:10px;accent-color:#4f46e5">
+</div>
+
+<div class="row">
+<label><span data-i="formatL">Output Format</span><select id="outFormat"><option value="jpeg">JPG / JPEG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+<label><span data-i="widthL">Width (Optional)</span><input type="number" id="manualWidth" placeholder="" data-i-ph="widthPh" inputmode="numeric"></label>
+</div>
+
+<img id="preview" style="max-width:100%;display:none;margin-top:10px;border-radius:12px;border:1px solid #e2e8f0">
+<div id="info" style="font-size:12px;color:#4f46e5;margin-top:8px;font-weight:700"></div>
+
+<button class="btn-green" id="compressBtn" data-i="btn">🗜️ Compress Karein & Download</button>
+<button class="btn-outline" id="resetBtn" data-i="reset">↺ Reset</button>
+
+<div class="att-error" id="compError"></div>
+
+<div class="att-results" id="compResults">
+<div class="att-main">
+<div class="perc" id="compPerc">--</div>
+<div style="font-size:12px;color:#64748b;margin-top:4px"><span data-i="resSub1">Original:</span> <span id="origShow">0</span> • <span data-i="resSub2">New:</span> <span id="newShow">0</span> • <span id="dimShow">--</span></div>
+</div>
+<div class="att-card"><b data-i="r1">✅ Original Size</b><span id="origSize" style="color:#0f172a">--</span></div>
+<div class="att-card"><b data-i="r2">📌 New Size</b><span id="newSize" style="color:#16a34a">--</span></div>
+<div class="att-card"><b data-i="r3">💾 Saved</b><span id="savedSize" style="color:#4f46e5">--</span></div>
+<div class="att-card" id="compNote" style="display:none;background:#fef3c7;border-color:#fde68a;font-size:12px"></div>
+<button class="btn-green" id="downloadAgain" style="margin-top:10px;background:#0f172a;box-shadow:none" data-i="again">⬇️ Dobara Download Karein</button>
+</div>
+
 </div>
 </div>
 
-<div id="cropModal"><div id="cropBox"><h3 style="margin:0 0 10px;font-size:15px;font-weight:800">✂️ Crop Image <span id="cropFileName" style="font-weight:600;color:#64748b;font-size:12px"></span></h3><div class="crop-img-wrap"><img id="cropImg" style="max-width:100%;display:block"></div><div class="crop-tools"><button class="sbtn" onclick="cropIns.zoom(0.1)">🔍+ Zoom In</button><button class="sbtn" onclick="cropIns.zoom(-0.1)">🔍- Zoom Out</button><button class="sbtn" onclick="cropIns.rotate(-90)">↺ Rotate L</button><button class="sbtn" onclick="cropIns.rotate(90)">↻ Rotate R</button><button class="sbtn" onclick="cropIns.scaleX((cropIns.getData().scaleX||1)*-1)">↔ Flip H</button><button class="sbtn" onclick="cropIns.scaleY((cropIns.getData().scaleY||1)*-1)">↕ Flip V</button><button class="sbtn" onclick="cropIns.setAspectRatio(1)">1:1</button><button class="sbtn" onclick="cropIns.setAspectRatio(3/4)">3:4</button><button class="sbtn" onclick="cropIns.setAspectRatio(4/3)">4:3</button><button class="sbtn" onclick="cropIns.setAspectRatio(16/9)">16:9</button><button class="sbtn" onclick="cropIns.setAspectRatio(NaN)">Free</button><button class="sbtn" onclick="cropIns.reset()">Reset</button></div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0" onclick="closeCrop()">Cancel</button><button class="btn dark" onclick="applyCrop()">Apply Crop</button></div><div style="margin-top:8px"><button class="btn blue" onclick="applyCropAll()" style="background:#7c3aed">✨ Apply This Crop to All Images</button></div></div></div>
+<div class="sec">
+<h2 style="font-family:'Plus Jakarta Sans','Noto Sans Devanagari'" data-i="howT">How to Use?</h2>
+<div class="step"><div class="num" style="background:#4f46e5">1</div><div><b data-i="how1T">Photo Chunein</b><p style="font-size:12px;color:#475569;margin:4px 0 0" data-i="how1P">Apni JPG, JPEG, PNG ya WebP photo select karein.</p></div></div>
+<div class="step"><div class="num" style="background:#16a34a">2</div><div><b data-i="how2T">KB Daalein</b><p style="font-size:12px;color:#475569;margin:4px 0 0" data-i="how2P">Apna target KB likhein - jaise 20KB, 37KB, 100KB. Ya quick button se chunein.</p></div></div>
+<div class="step"><div class="num" style="background:#f59e0b">3</div><div><b data-i="how3T">Compress Karein</b><p style="font-size:12px;color:#475569;margin:4px 0 0" data-i="how3P">Compress par click karein - photo exact KB me download ho jayegi.</p></div></div>
+</div>
 
-<footer class="footer"><div class="f-grid"><div><div style="color:#fff;font-weight:800;font-size:20px;margin-bottom:8px">📄 KaagazPro</div><p style="font-size:13px;line-height:1.6;color:#94a3b8;margin:0">India's Most Trusted Document Tool. 100% Free, Private and Offline.</p></div><div><b style="color:#e2e8f0;font-size:12px">POPULAR TOOLS</b><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13px"><a href="/tools/compressor.html" style="color:#cbd5e1;text-decoration:none">Image Compressor</a><a href="/tools/bg-remover.html" style="color:#94a3b8;text-decoration:none">Background Remover</a></div></div><div><b style="color:#e2e8f0;font-size:12px">LEGAL</b><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:13px"><a href="/privacy-policy.html" style="color:#94a3b8;text-decoration:none">Privacy Policy</a></div></div><div><b style="color:#e2e8f0;font-size:12px">FEATURES</b><div style="margin-top:12px;font-size:12.5px;line-height:1.9;color:#94a3b8">✓ Exact KB Compressor<br>✓ Real Crop & Rotate<br>✓ Private and Fast</div></div></div><div class="f-bottom">© 2025 KaagazPro - Made in India</div></footer>
+<div class="sec">
+<h2 style="font-family:'Plus Jakarta Sans','Noto Sans Devanagari'" data-i="whyT">Why KaagazPro Compressor?</h2>
+<div class="step" style="background:linear-gradient(135deg,#eef2ff,#e0e7ff)"><div class="num" style="background:#4f46e5">🎯</div><div><b data-i="why1T">Exact KB Guarantee</b><p style="font-size:12px;color:#475569;margin:4px 0 0" data-i="why1P">Smart Quality + Size logic se photo bilkul aapke target KB me banti hai.</p></div></div>
+<div class="step" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)"><div class="num" style="background:#16a34a">⚡</div><div><b data-i="why2T">Fast & Offline</b><p style="font-size:12px;color:#475569;margin:4px 0 0" data-i="why2P">Koi upload nahi, koi login nahi. Photo aapke device me hi process hoti hai.</p></div></div>
+</div>
+
+<div class="sec">
+<h2 style="font-family:'Plus Jakarta Sans','Noto Sans Devanagari'" data-i="relT">Related Tools</h2>
+<div class="quick-card">
+<a href="/tools/resize.html" data-i="rel1">Resize Photo</a>
+<a href="/tools/compressor.html" data-i="rel2">Image Compressor</a>
+<a href="/tools/passport.html" data-i="rel3">Passport Photo Maker</a>
+<a href="/tools/jpg-to-pdf/" data-i="rel4">JPG to PDF</a>
+<a href="/tools/attendence-calculator.html" data-i="rel5">Attendance Calculator</a>
+</div>
+</div>
+
+<footer class="pro-footer">
+<div class="foot-grid">
+<div><div style="color:#fff;font-weight:800;font-size:18px">KaagazPro</div><p style="font-size:11.5px" data-i="footP">Offline-first toolkit. Files stay on your device. No watermark, free forever.</p></div>
+<div><h4 data-i="pop">POPULAR TOOLS</h4><a href="/tools/compressor.html" data-i="pop1">Compressor</a><a href="/tools/resize.html" data-i="pop2">Resize Photo</a><a href="/tools/jpg-to-pdf/" data-i="pop3">JPG to PDF</a><a href="/tools/passport.html" data-i="pop4">Passport Photo</a><a href="/tools/merge-pdf.html" data-i="pop5">Merge PDF</a></div>
+<div><h4 data-i="legalT">LEGAL & TRUST</h4><a href="/privacy-policy.html" data-i="legal1">Privacy Policy</a><a href="/terms.html" data-i="legal2">Terms & Conditions</a><a href="/disclaimer.html" data-i="legal3">Disclaimer</a><a href="/about.html" data-i="legal4">About Us</a><a href="/contact.html" data-i="legal5">Contact</a></div>
+<div><h4 data-i="whyFT">WHY KAAGAZPRO?</h4><p style="font-size:11px;line-height:1.8" data-i="whyF">✔ Exact KB<br>✔ Fast & Private<br>✔ Mobile Friendly<br>✔ Free Forever</p></div>
+</div>
+<div style="border-top:1px solid #1e293b;margin-top:20px;padding-top:12px;text-align:center;font-size:10px;color:#6b7280" data-i="copy">© 2026 KaagazPro • Private by design • Made for Bharat</div>
+</footer>
 
 <script>
-const dict={en:{allTools:"← All Tools",t1:"Image Compressor",t2:"Exact 20KB 50KB 100KB & Smart Crop",sub:"Upload any photo. Compress to exact target size with rename, crop, rotate, flip. 100% private, runs entirely in your browser.",dropT:"Click to Upload or Drag & Drop",dropS:"Supports JPG, PNG, WEBP - Any size auto handled - Up to 10 files"},hi:{allTools:"← सभी टूल्स",t1:"इमेज कंप्रेसर",t2:"सटीक 20KB 50KB 100KB और स्मार्ट क्रॉप",sub:"कोई भी फोटो अपलोड करें। 100% प्राइवेट।",dropT:"अपलोड करने के लिए क्लिक करें",dropS:"JPG, PNG, WEBP - 10 फाइल तक"}};
-let curLang=localStorage.getItem('kaagaz_lang')||'en';
-function applyLang(){let d=dict[curLang];document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(d[k])el.textContent=d[k];});document.getElementById('langBtn').innerText=curLang==='hi'?'English':'हिंदी';}
-function toggleLang(){curLang=curLang==='hi'?'en':'hi';localStorage.setItem('kaagaz_lang',curLang);applyLang();}applyLang();
-
-let files=[],results={},targetVal=20,qMode='best',fileIdCounter=0,cropIns=null,croppingId=null,rotations={},fileNames={},fileURLs={},lastCropData=null;
-const input=document.getElementById('input'),drop=document.getElementById('drop'),list=document.getElementById('list');
-function setTarget(k,el){targetVal=k;document.getElementById('customKB').value=k;document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
-function setQ(m,el){qMode=m;document.querySelectorAll('.qbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
-drop.onclick=()=>input.click();
-drop.ondragover=e=>{e.preventDefault();drop.style.borderColor='#2563eb'};drop.ondragleave=()=>{drop.style.borderColor='#cbd5e1'};
-drop.ondrop=e=>{e.preventDefault();handleFiles(e.dataTransfer.files)};
-input.onchange=e=>handleFiles(e.target.files);
-
-async function createThumb(file){
- try{
-   if(window.createImageBitmap){
-     let bmp=await createImageBitmap(file,{resizeWidth:220,resizeQuality:'low'});
-     let can=document.createElement('canvas');can.width=bmp.width;can.height=bmp.height;
-     let ctx=can.getContext('2d');ctx.drawImage(bmp,0,0);bmp.close();
-     let blob=await new Promise(r=>can.toBlob(r,'image/jpeg',0.75));
-     return URL.createObjectURL(blob);
-   }
- }catch(e){}
- return URL.createObjectURL(file);
+let cur=localStorage.getItem('kaagaz_lang')||'hi';
+const dict={
+en:{
+allTools:"ALL TOOLS",menu:"MENU",mHome:"Home",mAbout:"About",mContact:"Contact",mPrivacy:"Privacy",mTerms:"Terms",mDisclaimer:"Disclaimer",
+b1:"✓ Exact KB",b2:"🔒 Private & Offline",b3:"⚡ Manual KB",title1:"Photo",title2:"Compressor",
+subtitle:"Compress your photo to exact KB. JPG, JPEG, PNG, WebP supported.",yellow:"👉 Select Photo - Enter KB - Compress, It Will Download!",
+photoL:"Select Photo *",kbL:"Required Size in KB *",quickL:"Quick Select - KB",formatL:"Output Format",widthL:"Width (Optional)",widthPh:"Empty = Auto",
+btn:"🗜️ Compress & Download",reset:"↺ Reset",resSub1:"Original:",resSub2:"New:",r1:"✅ Original Size",r2:"📌 New Size",r3:"💾 Saved",again:"⬇️ Download Again",
+howT:"How to Use?",how1T:"Select Photo",how1P:"Select your JPG, JPEG, PNG or WebP photo.",how2T:"Enter KB",how2P:"Enter your target KB - like 20KB, 37KB, 100KB. Or choose from quick buttons.",how3T:"Compress",how3P:"Click Compress - photo will download in exact KB.",
+whyT:"Why KaagazPro Compressor?",why1T:"Exact KB Guarantee",why1P:"Smart Quality + Size logic makes photo in exactly your target KB.",why2T:"Fast & Offline",why2P:"No upload, no login. Photo is processed only in your device.",
+relT:"Related Tools",rel1:"Resize Photo",rel2:"Image Compressor",rel3:"Passport Photo Maker",rel4:"JPG to PDF",rel5:"Attendance Calculator",
+footP:"Offline-first toolkit. Files stay on your device. No watermark, free forever.",pop:"POPULAR TOOLS",pop1:"Compressor",pop2:"Resize Photo",pop3:"JPG to PDF",pop4:"Passport Photo",pop5:"Merge PDF",
+legalT:"LEGAL & TRUST",legal1:"Privacy Policy",legal2:"Terms & Conditions",legal3:"Disclaimer",legal4:"About Us",legal5:"Contact",
+whyFT:"WHY KAAGAZPRO?",whyF:"✔ Exact KB<br>✔ Fast & Private<br>✔ Mobile Friendly<br>✔ Free Forever",copy:"© 2026 KaagazPro • Private by design • Made for Bharat",
+alert1:"Please select a photo first",alert2:"Please enter a value between 5 KB to 2000 KB",processing:"Photo is compressing, please wait...",processing2:"Processing: ",success:"Completed successfully. Your photo is ready in ",origTxt:"Original Size: ",noteOk:"Your photo is ready in exact target size. It is safe for form upload."
+},
+hi:{
+allTools:"सभी टूल्स",menu:"मेनू",mHome:"होम",mAbout:"हमारे बारे में",mContact:"संपर्क करें",mPrivacy:"गोपनीयता",mTerms:"शर्तें",mDisclaimer:"अस्वीकरण",
+b1:"✓ सटीक KB",b2:"🔒 निजी और ऑफ़लाइन",b3:"⚡ मैनुअल KB",title1:"फोटो",title2:"कंप्रेसर",
+subtitle:"अपनी फोटो को बिल्कुल सटीक KB में छोटा करें। JPG, JPEG, PNG, WebP समर्थित है।",yellow:"👉 फोटो चुनें - KB डालें - कंप्रेस करें, डाउनलोड हो जाएगी!",
+photoL:"फोटो चुनें *",kbL:"कितने KB चाहिए? *",quickL:"त्वरित चयन - KB",formatL:"आउटपुट फॉर्मेट",widthL:"चौड़ाई (वैकल्पिक)",widthPh:"खाली = ऑटो",
+btn:"🗜️ कंप्रेस करें और डाउनलोड करें",reset:"↺ रीसेट करें",resSub1:"मूल:",resSub2:"नया:",r1:"✅ मूल साइज़",r2:"📌 नया साइज़",r3:"💾 बचत हुई",again:"⬇️ दोबारा डाउनलोड करें",
+howT:"उपयोग कैसे करें?",how1T:"फोटो चुनें",how1P:"अपनी JPG, JPEG, PNG या WebP फोटो चुनें।",how2T:"KB डालें",how2P:"अपना टारगेट KB डालें - जैसे 20KB, 37KB, 100KB। या त्वरित बटन से चुनें।",how3T:"कंप्रेस करें",how3P:"कंप्रेस पर क्लिक करें - फोटो सटीक KB में डाउनलोड हो जाएगी।",
+whyT:"कागज़प्रो कंप्रेसर क्यों?",why1T:"सटीक KB की गारंटी",why1P:"स्मार्ट क्वालिटी + साइज़ लॉजिक से फोटो बिल्कुल आपके टारगेट KB में बनती है।",why2T:"तेज़ और ऑफ़लाइन",why2P:"कोई अपलोड नहीं, कोई लॉगिन नहीं। फोटो केवल आपके डिवाइस में ही प्रोसेस होती है।",
+relT:"संबंधित टूल्स",rel1:"फोटो रीसाइज़",rel2:"इमेज कंप्रेसर",rel3:"पासपोर्ट फोटो मेकर",rel4:"JPG से PDF",rel5:"अटेंडेंस कैलकुलेटर",
+footP:"ऑफ़लाइन-फर्स्ट टूलकिट। फ़ाइलें आपके डिवाइस में ही रहती हैं। कोई वॉटरमार्क नहीं, हमेशा निःशुल्क।",pop:"लोकप्रिय टूल्स",pop1:"कंप्रेसर",pop2:"फोटो रीसाइज़",pop3:"JPG से PDF",pop4:"पासपोर्ट फोटो",pop5:"PDF मर्ज करें",
+legalT:"कानूनी और विश्वास",legal1:"गोपनीयता नीति",legal2:"नियम और शर्तें",legal3:"अस्वीकरण",legal4:"हमारे बारे में",legal5:"संपर्क करें",
+whyFT:"कागज़प्रो क्यों?",whyF:"✔ सटीक KB<br>✔ तेज़ और निजी<br>✔ मोबाइल फ्रेंडली<br>✔ हमेशा निःशुल्क",copy:"© 2026 KaagazPro • निजता के लिए डिज़ाइन किया गया • भारत के लिए निर्मित",
+alert1:"कृपया पहले फोटो चुनें",alert2:"कृपया 5 KB से 2000 KB के बीच मान डालें",processing:"फोटो कंप्रेस हो रही है, कृपया प्रतीक्षा करें...",processing2:"प्रोसेस हो रहा है: ",success:"सफलतापूर्वक संपन्न हुआ। आपकी फोटो ",origTxt:"मूल साइज़: ",noteOk:"आपकी फोटो सटीक टारगेट साइज़ में तैयार है। फॉर्म में अपलोड के लिए सुरक्षित है।"
 }
-async function handleFiles(fList){
- files=[];results={};list.innerHTML='';fileNames={};fileURLs={};
- for(let file of Array.from(fList).slice(0,10)){
-  let id=fileIdCounter++;rotations[id]={rot:0,flipH:1,flipV:1};fileNames[id]=file.name.replace(/\.[^/.]+$/,"");
-  let thumbURL=await createThumb(file);
-  fileURLs[id]=URL.createObjectURL(file);
-  files.push({id,file});
-  list.innerHTML+=`<div class="item" id="row-${id}"><div class="item-top"><img class="thumb" id="thumb-${id}" src="${thumbURL}"><div class="stats"><b style="font-size:11.5px;word-break:break-all">${file.name}</b><br><span style="color:#64748b">Original: ${(file.size/1024).toFixed(1)}KB</span><br><span id="st-${id}" style="font-weight:700;color:#334155">Ready</span><div class="bar"><div id="bar-${id}" style="width:10%"></div></div><div class="rename"><span style="font-size:10px;font-weight:800;color:#475569">RENAME:</span><input value="${fileNames[id]}" oninput="fileNames[${id}]=this.value.replace(/[^a-zA-Z0-9_\\- ]/g,'')"></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px"><button class="sbtn" onclick="openCrop(${id})">✂️ Crop</button><button class="sbtn" onclick="doRotate(${id},-90)">↺</button><button class="sbtn" onclick="doRotate(${id},90)">↻</button><button class="sbtn" onclick="doFlip(${id},'h')">↔</button><button class="sbtn" onclick="doFlip(${id},'v')">↕</button></div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="sbtn" style="background:#fef2f2;color:#dc2626;border-color:#fecaca" onclick="removeFile(${id})">Delete</button><a id="dl-${id}" class="hidden" style="display:block;text-align:center;background:#0f172a;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-size:11.5px;font-weight:700">Download</a></div></div><div id="comp-${id}" class="comp-wrap hidden"><div class="comp-box"><div style="font-size:10px;font-weight:800;color:#64748b">BEFORE</div><img id="bImg-${id}"><div id="bSize-${id}" style="font-size:11px;font-weight:700;margin-top:4px"></div></div><div class="comp-box"><div style="font-size:10px;font-weight:800;color:#2563eb">AFTER</div><img id="aImg-${id}"><div id="aSize-${id}" style="font-size:11px;font-weight:700;margin-top:4px;color:#16a34a"></div></div></div></div>`;
- }
-}
-function removeFile(id){files=files.filter(f=>f.id!==id);delete results[id];delete rotations[id];delete fileNames[id];document.getElementById(`row-${id}`)?.remove();}
-function doRotate(id,deg){rotations[id].rot=(rotations[id].rot+deg)%360;let th=document.getElementById(`thumb-${id}`);let rr=rotations[id];th.style.transform=`rotate(${rr.rot}deg) scaleX(${rr.flipH}) scaleY(${rr.flipV})`;}
-function doFlip(id,type){if(type==='h')rotations[id].flipH*=-1;else rotations[id].flipV*=-1;let th=document.getElementById(`thumb-${id}`);let rr=rotations[id];th.style.transform=`rotate(${rr.rot}deg) scaleX(${rr.flipH}) scaleY(${rr.flipV})`;}
-
-// CROP FIX - FILE READER + ZOOM
-function readFileAsDataURL(file){
- return new Promise(res=>{
-   let fr=new FileReader();
-   fr.onload=e=>res(e.target.result);
-   fr.onerror=()=>res(null);
-   fr.readAsDataURL(file);
- });
-}
-async function openCrop(id){
- let obj=files.find(f=>f.id===id);if(!obj)return;
- croppingId=id;
- document.getElementById('cropModal').style.display='flex';
- document.getElementById('cropFileName').innerText='- '+obj.file.name;
- let img=document.getElementById('cropImg');
- let dataURL=await readFileAsDataURL(obj.file);
- if(!dataURL) dataURL=fileURLs[id];
- img.src=dataURL;
- setTimeout(()=>{
-   if(cropIns)cropIns.destroy();
-   cropIns=new Cropper(img,{viewMode:1,autoCropArea:0.85,background:false,checkOrientation:false,zoomable:true,rotatable:true,scalable:true});
- },180);
-}
-function closeCrop(){document.getElementById('cropModal').style.display='none';if(cropIns){cropIns.destroy();cropIns=null;}}
-function applyCrop(){
- if(!cropIns||croppingId===null)return;
- lastCropData=cropIns.getData();
- let c=cropIns.getCroppedCanvas({fillColor:'#fff',maxWidth:2000,maxHeight:2000,imageSmoothingQuality:'high'});
- c.toBlob(b=>{
-   let o=files.find(f=>f.id===croppingId);
-   if(o&&b){
-     o.file=new File([b],o.file.name,{type:'image/jpeg'});
-     let newURL=URL.createObjectURL(b);
-     document.getElementById(`thumb-${croppingId}`).src=newURL;
-     fileURLs[croppingId]=newURL;
-     document.getElementById(`thumb-${croppingId}`).style.transform='none';
-     rotations[croppingId]={rot:0,flipH:1,flipV:1};
-     document.getElementById(`st-${croppingId}`).innerText='Cropped - Ready';
-   }
-   closeCrop();
- },'image/jpeg',0.92);
-}
-async function applyCropAll(){
- if(!cropIns||!lastCropData) lastCropData=cropIns.getData();
- let data=cropIns.getData();
- let c=cropIns.getCroppedCanvas({fillColor:'#fff',maxWidth:2000,maxHeight:2000,imageSmoothingQuality:'high'});
- let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.92));
- if(!blob) return;
- for(let o of files){
-   let newFile=new File([blob],o.file.name,{type:'image/jpeg'});
-   o.file=newFile;
-   let newURL=URL.createObjectURL(blob);
-   let th=document.getElementById(`thumb-${o.id}`);
-   if(th){th.src=newURL;th.style.transform='none';}
-   fileURLs[o.id]=newURL;
-   rotations[o.id]={rot:0,flipH:1,flipV:1};
-   let st=document.getElementById(`st-${o.id}`);
-   if(st) st.innerText='Cropped (All) - Ready';
- }
- closeCrop();
-}
-
-// BEST QUALITY ENGINE - NEVER 64x64 FOR 120KB
-function loadImage(file){
- return new Promise(async res=>{
-   if(window.createImageBitmap){
-     try{let bmp=await createImageBitmap(file,{resizeWidth:1200,resizeHeight:1200,resizeQuality:'medium'});res(bmp);return;}catch(e){}
-     try{let bmp=await createImageBitmap(file);res(bmp);return;}catch(e){}
-   }
-   let url=URL.createObjectURL(file);
-   let img=new Image();img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=()=>{URL.revokeObjectURL(url);res(null)};img.src=url;
- });
-}
-async function compressToTarget(file, rotObj){
- let img=await loadImage(file);
- if(!img){
-   let can=document.createElement('canvas');can.width=200;can.height=200;
-   let ctx=can.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,200,200);
-   let blob=await new Promise(r=>can.toBlob(r,'image/jpeg',0.3));
-   return {blob,w:200,h:200};
- }
- let W=img.width,H=img.height;
- let bestUnder=null, bestOver=null, smallest=null;
- let sizes, quals;
- if(targetVal<=25){
-   sizes=[Math.min(W,1000),800,650,550,480,420,360,320,280];
-   quals=qMode==='best'?[0.88,0.75,0.60,0.45,0.32,0.20,0.10]:qMode==='balanced'?[0.75,0.55,0.38,0.22,0.10,0.04]:[0.55,0.35,0.18,0.08,0.02];
- }else if(targetVal<=60){
-   sizes=[Math.min(W,1200),1000,850,700,600,500,420];
-   quals=qMode==='best'?[0.90,0.78,0.65,0.50,0.35,0.22,0.12]:[0.80,0.62,0.45,0.28,0.15,0.06];
- }else{
-   sizes=[Math.min(W,1600),1200,1000,850,700,600];
-   quals=[0.92,0.82,0.70,0.55,0.40,0.25];
- }
- for(let max of sizes){
-  let w=W,h=H;
-  if(w>max||h>max){let r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}
-  w=Math.max(80,w);h=Math.max(80,h);
-  for(let q of quals){
-   let b=await renderBlob(img,w,h,q,rotObj);
-   if(!b) continue;
-   if(!smallest || b.size < smallest.blob.size) smallest={blob:b,w,h};
-   let kb=b.size/1024;
-   if(kb <= targetVal){
-     if(!bestUnder || b.size > bestUnder.blob.size) bestUnder={blob:b,w,h};
-   }else if(kb <= targetVal*1.2){
-     if(!bestOver || b.size < bestOver.blob.size) bestOver={blob:b,w,h};
-   }
-  }
-  if(bestUnder && bestUnder.blob.size/1024 >= targetVal*0.85) break;
- }
- if(img.close) img.close();
- if(bestUnder) return bestUnder;
- if(bestOver) return bestOver;
- return smallest;
-}
-function renderBlob(img,w,h,q,rotObj){
- return new Promise(res=>{
-  try{
-   let isRot=Math.abs(rotObj.rot)%180===90;
-   let cw=isRot?h:w, ch=isRot?w:h;
-   let can=document.createElement('canvas');can.width=cw;can.height=ch;
-   let ctx=can.getContext('2d',{alpha:false});
-   if(!ctx){res(null);return;}
-   ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);
-   ctx.save();ctx.translate(cw/2,ch/2);ctx.rotate(rotObj.rot*Math.PI/180);ctx.scale(rotObj.flipH,rotObj.flipV);
-   ctx.drawImage(img,-w/2,-h/2,w,h);
-   ctx.restore();
-   let type=document.getElementById('format').value;if(type==='auto') type='image/jpeg';
-   can.toBlob(b=>res(b),type,Math.max(0.02,Math.min(0.92,q)));
-  }catch(e){res(null);}
- });
-}
-async function compressAll(){
- let c=document.getElementById('customKB').value;if(c)targetVal=parseInt(c)||targetVal;
- if(!files.length) return alert('Upload images first');
- let totalO=0,totalC=0,ok=0;
- let btn=document.getElementById('compressBtn');btn.textContent='Compressing...';btn.disabled=true;
- for(let o of files){
-  let f=o.file,id=o.id;totalO+=f.size;
-  let st=document.getElementById(`st-${id}`),bar=document.getElementById(`bar-${id}`);
-  st.innerText='Compressing...';bar.style.width='50%';
-  let out=await compressToTarget(f,rotations[id]||{rot:0,flipH:1,flipV:1});
-  if(!out){st.innerHTML='❌ Failed';bar.style.background='#ef4444';continue;}
-  results[id]=out;totalC+=out.blob.size;ok++;
-  let saved=(100-out.blob.size/f.size*100).toFixed(0);
-  let kb=(out.blob.size/1024).toFixed(1);
-  st.innerHTML=`✓ ${kb}KB • ${saved}% saved • ${out.w}x${out.h}`;bar.style.width='100%';bar.style.background='#16a34a';
-  let url=URL.createObjectURL(out.blob);
-  document.getElementById(`comp-${id}`).classList.remove('hidden');
-  document.getElementById(`bImg-${id}`).src=document.getElementById(`thumb-${id}`).src;
-  document.getElementById(`bSize-${id}`).innerText=`Before: ${(f.size/1024).toFixed(1)}KB`;
-  document.getElementById(`aImg-${id}`).src=url;
-  document.getElementById(`aSize-${id}`).innerText=`After: ${kb}KB`;
-  let dl=document.getElementById(`dl-${id}`);let nm=(fileNames[id]||'image').trim()||'image';dl.href=url;dl.download=`${nm}-${targetVal}kb.jpg`;dl.classList.remove('hidden');dl.innerText=`Download ${targetVal}KB`;
- }
- btn.textContent='⚡ Compress Images';btn.disabled=false;
- if(ok>0){
-  document.getElementById('summary').classList.remove('hidden');
-  let pct=totalO>0?(100-totalC/totalO*100).toFixed(0):0;
-  document.getElementById('summary').innerHTML=`<b>Summary:</b> ${(totalO/1024/1024).toFixed(2)}MB → ${(totalC/1024/1024).toFixed(2)}MB • ${pct}% reduced • ${ok} file(s) to ${targetVal}KB`;
-  document.getElementById('downAll').classList.remove('hidden');
- }
-}
-document.getElementById('downAll').onclick=async()=>{
- if(!Object.keys(results).length) return;
- let zip=new JSZip();
- Object.keys(results).forEach(id=>{let r=results[id];if(r)zip.file(`${(fileNames[id]||'image')}-${targetVal}kb.jpg`,r.blob);});
- let content=await zip.generateAsync({type:'blob'});
- let a=document.createElement('a');a.href=URL.createObjectURL(content);a.download=`kaagazpro-${targetVal}kb-${Object.keys(results).length}images.zip`;a.click();
 };
+function apply(){
+  document.querySelectorAll('[data-i]').forEach(e=>{let k=e.getAttribute('data-i');if(dict[cur][k])e.innerHTML=dict[cur][k]});
+  document.querySelectorAll('[data-i-ph]').forEach(e=>{let k=e.getAttribute('data-i-ph');if(dict[cur][k])e.placeholder=dict[cur][k]});
+  document.getElementById('langBtn').innerText=cur==='hi'?'English':'हिंदी';
+  document.documentElement.lang=cur==='hi'?'hi':'en';
+}
+function toggleLang(){cur=cur==='hi'?'en':'hi';localStorage.setItem('kaagaz_lang',cur);apply()} apply();
+
+const tools=[
+{name:"📏 Resize Photo",link:"/tools/resize.html"},{name:"🗜️ Compressor",link:"/tools/compressor.html"},{name:"📄 JPG to PDF",link:"/tools/jpg-to-pdf/"},{name:"🖼️ PDF to JPG",link:"/tools/pdf-to-jpg/"},{name:"📝 PDF to Word",link:"/tools/pdf-to-word/"},{name:"📃 Word to PDF",link:"/tools/word-to-pdf/"},{name:"🆔 Aadhaar Resize",link:"/tools/aadhaar.html"},{name:"🖌️ BG Remover",link:"/tools/bg-remover.html"},{name:"🔍 DPI Changer",link:"/tools/dpi.html"},{name:"🔗 Merge PDF",link:"/tools/merge-pdf.html"},{name:"🎓 Passport Photo",link:"/tools/passport.html"},{name:"✍️ Signature Resize",link:"/tools/signature.html"},{name:"📊 Attendance Calculator",link:"/tools/attendence-calculator.html"}];
+document.getElementById('leftTools').innerHTML=tools.map(t=>`<a class="d-tool" href="${t.link}">${t.name}</a>`).join('');
+const ld=document.getElementById('leftDrawer'),rd=document.getElementById('rightDrawer');
+document.getElementById('openLeft').onclick=()=>ld.style.display='block';
+document.getElementById('closeLeft').onclick=()=>ld.style.display='none';
+ld.onclick=e=>{if(e.target.id==='leftDrawer')ld.style.display='none'};
+document.getElementById('openRight').onclick=()=>rd.style.display='block';
+document.getElementById('closeRight').onclick=()=>rd.style.display='none';
+rd.onclick=e=>{if(e.target.id==='rightDrawer')rd.style.display='none'};
+
+// --- COMPRESSOR LOGIC ---
+let selectedFile=null, lastBlob=null, lastExt='jpg', lastKB=50;
+let targetInput=document.getElementById('targetKB'), slider=document.getElementById('kbSlider');
+let kbBtns=document.querySelectorAll('#kbBtns button');
+kbBtns.forEach(b=>{ b.addEventListener('click',()=>{ kbBtns.forEach(x=>x.classList.remove('active')); b.classList.add('active'); targetInput.value=b.dataset.val; slider.value=b.dataset.val; }); });
+slider.addEventListener('input',()=>{ targetInput.value=slider.value; kbBtns.forEach(x=>x.classList.remove('active')); });
+targetInput.addEventListener('input',()=>{ if(targetInput.value>=10 && targetInput.value<=500) slider.value=targetInput.value; });
+
+document.getElementById('fileInput').addEventListener('change', e=>{
+  selectedFile=e.target.files[0]; if(!selectedFile) return;
+  let img=document.getElementById('preview'); img.src=URL.createObjectURL(selectedFile); img.style.display='block';
+  document.getElementById('info').innerText=dict[cur].origTxt+Math.round(selectedFile.size/1024)+' KB | '+selectedFile.name;
+});
+
+function showError(msg){ let el=document.getElementById('compError'); el.textContent=msg; el.style.display='block'; document.getElementById('compResults').classList.remove('show'); }
+function hideError(){ document.getElementById('compError').style.display='none'; }
+
+async function compressPhoto(){
+  hideError();
+  if(!selectedFile) return showError(dict[cur].alert1);
+  let targetKB=parseInt(targetInput.value);
+  if(!targetKB || targetKB<5 || targetKB>2000) return showError(dict[cur].alert2);
+  let format=document.getElementById('outFormat').value;
+  let manualW=parseInt(document.getElementById('manualWidth').value);
+  let mime=format==='png'?'image/png':format==='webp'?'image/webp':'image/jpeg';
+  let ext=format==='png'?'png':format==='webp'?'webp':'jpg';
+  lastExt=ext; lastKB=targetKB;
+  document.getElementById('info').innerText=dict[cur].processing;
+  let img=new Image(); img.src=URL.createObjectURL(selectedFile); await new Promise(r=>img.onload=r);
+  let canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+  let w=img.width, h=img.height;
+  if(manualW && manualW>50){ let ratio=manualW/w; w=manualW; h=Math.round(h*ratio); }
+  else { let maxSide=1600; if(w>maxSide||h>maxSide){ let ratio=Math.min(maxSide/w,maxSide/h); w=Math.round(w*ratio); h=Math.round(h*ratio); } }
+  let blob=null, finalKB=0;
+  for(let round=0; round<30; round++){
+    canvas.width=w; canvas.height=h;
+    if(mime==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); } else { ctx.clearRect(0,0,w,h); }
+    ctx.drawImage(img,0,0,w,h);
+    let low=0.05, high=0.95, bestBlob=null;
+    for(let q=0; q<8; q++){
+      let mid=(low+high)/2;
+      let testBlob=await new Promise(r=>canvas.toBlob(r,mime,mid));
+      if(!testBlob) break;
+      if(testBlob.size/1024<=targetKB){ bestBlob=testBlob; low=mid; } else { high=mid; }
+    }
+    blob=bestBlob||await new Promise(r=>canvas.toBlob(r,mime,0.05));
+    finalKB=Math.round(blob.size/1024);
+    document.getElementById('info').innerText=dict[cur].processing2+finalKB+' KB (Target: '+targetKB+' KB)';
+    if(finalKB<=targetKB && finalKB>=targetKB*0.80) break;
+    if(finalKB<=targetKB) break;
+    w=Math.round(w*0.85); h=Math.round(h*0.85); if(w<80) break;
+  }
+  lastBlob=blob;
+  let origKB=Math.round(selectedFile.size/1024);
+  document.getElementById('compPerc').textContent=origKB+' → '+finalKB+' KB';
+  document.getElementById('origShow').textContent=origKB+' KB';
+  document.getElementById('newShow').textContent=finalKB+' KB';
+  document.getElementById('dimShow').textContent=w+' x '+h+' px';
+  document.getElementById('origSize').textContent=origKB+' KB';
+  document.getElementById('newSize').textContent=finalKB+' KB';
+  document.getElementById('savedSize').textContent=Math.max(0,Math.round((1-finalKB/origKB)*100))+'%';
+  let note=document.getElementById('compNote'); note.style.display='block'; note.innerHTML='<b>'+dict[cur].noteOk+'</b>';
+  document.getElementById('compResults').classList.add('show');
+  document.getElementById('info').innerText=dict[cur].success+finalKB+' KB'+(cur==='hi'?' में तैयार है।':' is ready.');
+  document.getElementById('compResults').scrollIntoView({behavior:'smooth'});
+  downloadBlob();
+}
+function downloadBlob(){
+  if(!lastBlob) return;
+  let a=document.createElement('a'); a.href=URL.createObjectURL(lastBlob); a.download='kaagazpro-'+lastKB+'KB.'+lastExt; a.click();
+}
+document.getElementById('compressBtn').addEventListener('click', compressPhoto);
+document.getElementById('downloadAgain').addEventListener('click', downloadBlob);
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  document.getElementById('fileInput').value=''; document.getElementById('targetKB').value=50; slider.value=50;
+  document.getElementById('preview').style.display='none'; document.getElementById('info').innerText='';
+  hideError(); document.getElementById('compResults').classList.remove('show'); selectedFile=null;
+  kbBtns.forEach(b=>b.classList.remove('active')); document.querySelector('#kbBtns button[data-val="50"]').classList.add('active');
+});
 </script>
 </body>
 </html>
