@@ -4,12 +4,13 @@
 <meta name="description" content="Sarkari Saathi by KaagazPro - Verified Sarkari Forms, Admit Cards, Results, Syllabus, Answer Key & Yojana. Official links only.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif}
-body{color:#0F172A;background:#F1F5F9;overflow-x:hidden}
+html,body{width:100%;overflow-x:hidden}
+body{color:#0F172A;background:#F1F5F9}
 a{text-decoration:none;color:inherit}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 300px at 10% 0%, rgba(37,99,235,.20), transparent 60%),radial-gradient(600px 300px at 90% 10%, rgba(219,39,119,.18), transparent 60%),radial-gradient(700px 400px at 50% 100%, rgba(22,163,74,.15), transparent 60%),linear-gradient(180deg,#EEF2FF 0%,#F8FAFC 40%,#F1F5F9 100%)}
 body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:-1;font-size:100px;font-weight:900;color:rgba(79,70,229,.03);line-height:1.3;word-break:break-all;letter-spacing:10px;pointer-events:none;overflow:hidden}
 /* HEADER - TRANSPARENT */
-.header{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(15,23,42,.25);border-bottom:3px solid #FF6B00}
+.header{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(15,23,42,.25);border-bottom:3px solid #FF6B00}
 .header-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:70px;padding:0 16px;gap:12px}
 .logo{display:flex;align-items:center;gap:11px;color:#fff;flex-shrink:0}
 .logo-icon{width:42px;height:42px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#4338CA;font-size:13px;font-weight:900}
@@ -20,6 +21,7 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 .nav{display:flex;gap:6px;flex-shrink:0}
 .nav a{padding:9px 15px;border-radius:20px;font-size:13px;font-weight:700;color:#E0E7FF}
 .nav a.active{background:#fff;color:#0F172A}
+.nav a.tele-nav{background:#229ED9;color:#fff}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 .hero{background:linear-gradient(135deg,rgba(15,23,42,.95),rgba(67,56,202,.92));color:#fff;border-radius:26px;padding:32px 24px 24px;text-align:center;box-shadow:0 20px 45px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.15)}
 .hero h1{font-size:29px;line-height:1.25}
@@ -31,7 +33,6 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
 .stat{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:13px}
 .stat b{font-size:20px;display:block}.stat span{font-size:11px;color:#CBD5E1}
-/* TRENDING */
 .trend-box{background:linear-gradient(135deg,rgba(255,247,237,.92),rgba(254,242,242,.92),rgba(238,242,255,.92));backdrop-filter:blur(10px);border:1px solid rgba(254,215,170,.8);border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 8px 24px rgba(249,115,22,.12)}
 .trend-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .trend-head b{font-size:16px}.trend-head span{font-size:11px;font-weight:800;color:#fff;background:#EA580C;padding:5px 10px;border-radius:20px}
@@ -40,7 +41,6 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 .trend-card:nth-child(2){border-left-color:#EA580C}.trend-card:nth-child(3){border-left-color:#D97706}.trend-card:nth-child(4){border-left-color:#DB2777}
 .trend-card b{font-size:14px;line-height:1.4;display:block}.trend-card small{color:#64748B;font-size:12px;display:block;margin-top:4px}
 .trend-card .go{background:#0F172A;color:#fff;padding:9px 14px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
-/* TABS + BOX */
 .tabs{display:flex;gap:8px;overflow:auto;padding:16px 2px 6px;scrollbar-width:none}
 .tab{white-space:nowrap;padding:12px 19px;border-radius:20px;border:1px solid #E2E8F0;background:rgba(255,255,255,.9);font-weight:700;font-size:13.5px;cursor:pointer}
 .tab.active{background:#0F172A;color:#fff;border-color:#0F172A}
@@ -58,7 +58,6 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 .new{font-size:9px;background:#DCFCE7;color:#166534;padding:3px 7px;border-radius:20px;font-weight:800}
 .btn{flex-shrink:0;color:#fff;padding:10px 15px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
 .form .btn{background:#2563EB}.admit .btn{background:#D97706}.result .btn{background:#16A34A}.scheme .btn{background:#DB2777}.syllabus .btn{background:#7C3AED}.answerkey .btn{background:#0891B2}
-/* SECTIONS */
 .section{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid #E2E8F0;border-radius:22px;padding:24px 20px;margin-top:16px}
 .section h2{font-size:20px}.section>p{margin:7px 0 0;color:#64748B;font-size:13.5px;line-height:1.6}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
@@ -68,14 +67,12 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 .why{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
 .why div{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:15px}
 .why b{font-size:14px}.why p{margin:5px 0 0;font-size:13px;color:#64748B;line-height:1.55}
-/* SYLLABUS SPOTLIGHT */
 .syllabus-spot{background:linear-gradient(135deg,rgba(124,58,237,.95),rgba(67,56,202,.95));color:#fff;border-radius:22px;padding:24px 20px;margin-top:16px;box-shadow:0 16px 32px rgba(124,58,237,.25)}
 .syllabus-spot h2{font-size:21px}.syllabus-spot p{color:#DDD6FE;font-size:13.5px;margin-top:6px;line-height:1.6}
 .syl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
 .syl-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;backdrop-filter:blur(8px)}
 .syl-card b{font-size:14px;display:block}.syl-card small{font-size:12px;color:#DDD6FE;display:block;margin-top:4px}
 .syl-card a{display:inline-block;margin-top:12px;background:#fff;color:#5B21B6;padding:9px 14px;border-radius:20px;font-size:12px;font-weight:800}
-/* JOIN */
 .join{background:linear-gradient(135deg,#0F172A,#4338CA);color:#fff;border-radius:22px;padding:28px 22px;margin-top:16px;text-align:center}
 .join h2{font-size:22px}.join p{color:#CBD5E1;font-size:13.5px;line-height:1.6;margin-top:8px}
 .join-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -84,29 +81,47 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 .fb-box{background:#fff;border-radius:16px;padding:17px;margin-top:18px;text-align:left}
 .fb-box input{width:100%;padding:12px;border:1.5px solid #E2E8F0;border-radius:12px;margin-top:10px;font-size:13.5px;outline:none}
 .fb-box button{width:100%;background:#0F172A;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:700;font-size:14px;margin-top:12px;cursor:pointer}
-/* FOOTER */
-.footer{background:rgba(15,23,42,.96);backdrop-filter:blur(10px);color:#CBD5E1;margin-top:22px}
+.footer{background:#0F172A;color:#CBD5E1;margin-top:22px}
 .footer-in{max-width:1100px;margin:0 auto;padding:30px 16px 14px}
 .f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:22px}
 .f-grid h3{color:#fff;font-size:15px}.f-grid p{font-size:13px;line-height:1.7;margin:9px 0 0}
 .f-grid a{display:block;color:#94A3B8;font-size:13.5px;padding:5px 0}
 .f-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:22px;padding:15px 0 4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#94A3B8}
+/* ===== MOBILE FIX - FINAL - HEADER + FOOTER CENTER ===== */
 @media(max-width:720px){
-.h-search{display:none}.hero h1{font-size:23px}.stats{grid-template-columns:repeat(2,1fr)}
-.trend-grid{grid-template-columns:1fr}.main-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr}.syl-grid{grid-template-columns:1fr}
-.item{flex-direction:column;align-items:flex-start}.btn{width:100%;text-align:center}
-.logo b{font-size:17px}.nav a{padding:8px 10px;font-size:12px}
+body::after{display:none !important}
+.header{padding:0 !important}
+.header-in{height:auto !important;min-height:64px !important;flex-wrap:wrap !important;padding:10px 12px !important;gap:8px !important;justify-content:center !important}
+.logo{width:100% !important;justify-content:center !important;text-align:center !important}
+.logo-icon{width:36px !important;height:36px !important;font-size:12px !important}
+.logo b{font-size:19px !important}
+.h-search{display:none !important}
+.nav{width:100% !important;justify-content:center !important;flex-wrap:wrap !important}
+.nav a{padding:8px 13px !important;font-size:12.5px !important;white-space:nowrap !important}
+.hero{padding:22px 14px !important}
+.hero h1{font-size:23px !important;line-height:1.3 !important}
+.stats{grid-template-columns:repeat(2,1fr) !important}
+.trend-grid{grid-template-columns:1fr !important}
+.trend-card{flex-direction:column !important;align-items:flex-start !important}
+.trend-card .go{width:100% !important;text-align:center !important;margin-top:8px !important}
+.main-grid{grid-template-columns:1fr !important}
+.steps{grid-template-columns:1fr !important}.why{grid-template-columns:1fr !important}.f-grid{grid-template-columns:1fr 1fr !important;gap:16px !important}.syl-grid{grid-template-columns:1fr !important}
+.item{flex-direction:column !important;align-items:flex-start !important}.btn{width:100% !important;text-align:center !important}
+.section{padding:18px 14px !important}
+.join{padding:22px 14px !important}.join-btns a{width:100% !important;text-align:center !important}
+.footer{text-align:center !important}.footer-in{padding:22px 14px 10px !important}
+.f-bottom{justify-content:center !important;text-align:center !important;flex-direction:column !important;gap:4px !important}
 }
 @media(min-width:1024px){.wrap{padding:16px}}
 </style></head>
 <body>
-<div class="header"><div class="header-in"><div class="logo"><div class="logo-icon">SS</div><div><b>Sarkari Saathi</b><small>BY KAAGAZPRO • VERIFIED</small></div></div><div class="h-search"><span style="margin-right:8px">🔍</span><input id="topSearch" placeholder="Search form, result, admit card, syllabus..."></div><div class="nav"><a href="index.html">Home</a><a href="#" class="active">Sarkari Saathi</a><a href="#join">Join Us</a></div></div></div>
+<div class="header"><div class="header-in"><div class="logo"><div class="logo-icon">SS</div><div><b>Sarkari Saathi</b><small>BY KAAGAZPRO • VERIFIED</small></div></div><div class="h-search"><span style="margin-right:8px">🔍</span><input id="topSearch" placeholder="Search form, result, admit card, syllabus..."></div><div class="nav"><a href="index.html">Home</a><a href="#" class="active">Sarkari Saathi</a><a href="https://t.me/sarkarisaathi_kaagazpro" target="_blank" class="tele-nav">📣 Telegram</a></div></div></div>
 
 <div class="wrap">
 <div class="hero"><h1>Sarkari Updates,<br>Verified & On Time.</h1><p>Every opportunity, at the right time - in one place.<br>No fake news. Only official government links.</p><div><span class="live"><span class="dot"></span>LIVE UPDATES • TODAY</span></div><div class="stats"><div class="stat"><b id="c1">0</b><span>Live Forms</span></div><div class="stat"><b id="c2">0</b><span>Admit Cards</span></div><div class="stat"><b id="c3">0</b><span>Results</span></div><div class="stat"><b id="c4">0</b><span>Yojana</span></div></div></div>
 
 <div class="trend-box"><div class="trend-head"><b>🔥 Trending This Week</b><span>CLICK TO OPEN</span></div><div class="trend-grid">
-<div class="trend-card" onclick="openTrend('CM Kamal')"><div><b>CM Kamal Yojana - Registration LIVE</b><small>UP Government • Apply Online • Check Eligibility</small></div><span class="go">Open →</span></div>
+<div class="trend-card" onclick="window.location.href='sarkari-saathi/cm-kamal-yojana.html'"><div><b>CM Kamal Yojana - Registration LIVE</b><small>UP Government • Apply Online • Check Eligibility</small></div><span class="go">Open →</span></div>
 <div class="trend-card" onclick="openTrend('SSC GD')"><div><b>SSC GD Constable Form 2026</b><small>Last Date Near • Apply Before Closing</small></div><span class="go">Open →</span></div>
 <div class="trend-card" onclick="openTrend('UP Board')"><div><b>UP Board Admit Card 2026</b><small>Class 10th / 12th • Exam Feb 2026</small></div><span class="go">Open →</span></div>
 <div class="trend-card" onclick="openTrend('Awas')"><div><b>PM Awas Yojana - New List</b><small>Check Your Name in New List</small></div><span class="go">Open →</span></div>
@@ -116,7 +131,6 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 
 <div class="main-grid" id="list"></div>
 
-<!-- SYLLABUS ALAG SECTION -->
 <div class="syllabus-spot" id="syllabusSection">
 <h2>📚 Syllabus Zone - Prepare Smart</h2>
 <p>Official syllabus PDF for all major exams. Download, plan and start preparation with the right pattern.</p>
@@ -127,7 +141,6 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 </div>
 </div>
 
-<!-- HOW IT WORKS - ATTRACTIVE -->
 <div class="section" style="background:linear-gradient(135deg,rgba(238,242,255,.95),rgba(255,255,255,.95));border:1px solid #C7D2FE;overflow:hidden;position:relative">
 <div style="position:absolute;top:-20px;right:-10px;font-size:100px;font-weight:900;color:rgba(79,70,229,.06)">01</div>
 <h2 style="font-size:22px">✨ How It Works? <span style="font-size:11px;background:#4338CA;color:#fff;padding:5px 10px;border-radius:20px;vertical-align:middle">3 SIMPLE STEPS</span></h2>
@@ -139,7 +152,6 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 </div>
 </div>
 
-<!-- WHY CHOOSE - ATTRACTIVE -->
 <div class="section" style="background:linear-gradient(135deg,rgba(240,253,244,.95),rgba(255,255,255,.95));border:1px solid #BBF7D0">
 <h2 style="font-size:22px">🏆 Why Choose Sarkari Saathi?</h2>
 <p>Your time and your future both matter. That is why lakhs of students trust us.</p>
@@ -157,11 +169,11 @@ body::after{content:"SS • SARKARI SAATHI • ";position:fixed;inset:0;z-index:
 <div class="fb-box"><b style="color:#0F172A;font-size:15px">Share Your Feedback</b><p style="color:#64748B;font-size:13px;margin:5px 0 0">Found a missing form or an error? Let us know. We improve within 24 hours.</p><input id="fbName" placeholder="Your Name"><input id="fbMsg" placeholder="Your Feedback / Which form do you need?"><button onclick="sendFeedback()">Send Feedback via Telegram →</button><p id="fbDone" style="display:none;color:#16A34A;font-weight:700;font-size:13px;margin:10px 0 0">Thank you! Your feedback has been received.</p></div></div>
 </div>
 
-<div class="footer"><div class="footer-in"><div class="f-grid"><div><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#4338CA;font-weight:900;font-size:12px">SS</div><b style="color:#fff;font-size:17px">Sarkari Saathi</b></div><p>Sarkari updates, verified & on time.<br>Every opportunity, at the right time - in one place.<br><br>A free initiative by KaagazPro for students and job seekers across India.</p></div><div><h3>Quick Links</h3><a href="index.html">Home</a><a href="saathi.html">Sarkari Saathi</a><a href="saathi.html?cat=form">Latest Forms</a><a href="saathi.html?cat=result">Results</a><a href="saathi.html?cat=syllabus">Syllabus</a><a href="saathi.html?cat=answerkey">Answer Key</a></div><div><h3>Community</h3><a href="https://t.me/sarkarisaathi_kaagazpro" target="_blank">Telegram Channel</a><a href="#join">Join Us</a><a href="#join">Share Feedback</a><a href="index.html">KaagazPro Tools</a></div><div><h3>Legal</h3><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="about.html">About Us</a></div></div><div class="f-bottom"><span>© 2026 KaagazPro • Sarkari Saathi. All Rights Reserved.</span><span>Made with dedication in India • For Students</span></div></div></div>
+<div class="footer"><div class="footer-in"><div class="f-grid"><div><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#4338CA;font-weight:900;font-size:12px">SS</div><b style="color:#fff;font-size:17px">Sarkari Saathi</b></div><p>Sarkari updates, verified & on time.<br>Every opportunity, at the right time - in one place.<br><br>A free initiative by KaagazPro for students and job seekers across India.</p></div><div><h3>Quick Links</h3><a href="index.html">Home</a><a href="saathi.html">Sarkari Saathi</a><a href="saathi.html?cat=form">Latest Forms</a><a href="saathi.html?cat=result">Results</a><a href="saathi.html?cat=syllabus">Syllabus</a><a href="saathi.html?cat=answerkey">Answer Key</a></div><div><h3>Community</h3><a href="https://t.me/sarkarisaathi_kaagazpro" target="_blank">Telegram Channel</a><a href="https://t.me/sarkarisaathi_kaagazpro" target="_blank">Join Us</a><a href="#join">Share Feedback</a><a href="index.html">KaagazPro Tools</a></div><div><h3>Legal</h3><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="about.html">About Us</a></div></div><div class="f-bottom"><span>© 2026 KaagazPro • Sarkari Saathi. All Rights Reserved.</span><span>Made with dedication in India • For Students</span></div></div></div>
 
 <script>
 const DATA=[
-{cat:"scheme",title:"CM Kamal Yojana - Online Registration Form LIVE",date:"Apply Online • UP Govt • Check Eligibility",isNew:true,link:"https://cmkamal.up.gov.in/"},
+{cat:"scheme",title:"CM Kamal Yojana - Online Registration Form LIVE",date:"Apply Online • UP Govt • Check Eligibility",isNew:true,link:"sarkari-saathi/cm-kamal-yojana.html",internal:true},
 {cat:"form",title:"UPSC NDA / NA (I) 2027 - 394 Posts Online Form",date:"Last Date: 22 Dec 2026 • UPSC",isNew:true,link:"https://upsconline.nic.in/"},
 {cat:"form",title:"UPSC CDS-I 2027 - 451 Posts Online Form",date:"Last Date: 22 Dec 2026 • UPSC",isNew:true,link:"https://upsconline.nic.in/"},
 {cat:"form",title:"NABARD Grade A 2026 - 158 Posts Notification Out",date:"Apply Online • NABARD",isNew:true,link:"https://www.nabard.org/"},
@@ -180,14 +192,14 @@ const DATA=[
 let active='all',q='';
 function setCat(c,el){active=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');render();}
 function openTrend(k){q=k;document.getElementById('topSearch').value=k;active='all';render();document.getElementById('list').scrollIntoView({behavior:'smooth'});}
-function sendFeedback(){let n=document.getElementById('fbName').value,m=document.getElementById('fbMsg').value;if(!m){alert('Please enter your feedback');return}window.open('https://t.me/sarkarisaathi_kaagazpro','_blank');document.getElementById('fbDone').style.display='block';}
+function sendFeedback(){let m=document.getElementById('fbMsg').value;if(!m){alert('Please enter your feedback');return}window.open('https://t.me/sarkarisaathi_kaagazpro','_blank');document.getElementById('fbDone').style.display='block';}
 function render(){
 let f=DATA.filter(d=>(active==='all'||d.cat===active)&&d.title.toLowerCase().includes(q.toLowerCase()));
 let groups=active==='all'?['form','admit','result','scheme','syllabus','answerkey']:[active];
 let heads={form:['Latest Forms','New forms - Do not miss the last date'],admit:['Admit Card','Download before your exam'],result:['Results','Check with your roll number'],scheme:['Sarkari Yojana','Your right, your benefit'],syllabus:['Syllabus','Download official PDF'],answerkey:['Answer Key','Check & raise objection']};
 let btns={form:'Apply Now →',admit:'Download →',result:'Check Result →',scheme:'View Details →',syllabus:'Download PDF →',answerkey:'Check Key →'};
 let html='';
-groups.forEach(g=>{let items=f.filter(d=>d.cat===g);if(!items.length)return;html+=`<div class="box ${g}"><div class="head"><div>${heads[g][0]}<small>${heads[g][1]}</small></div><span class="count">${items.length} updates</span></div>`;items.forEach(d=>{html+=`<div class="item"><div><b>${d.title} ${d.isNew?'<span class="new">NEW</span>':''}</b><br><small>📅 ${d.date}</small></div><a class="btn" href="${d.link}" target="_blank">${btns[g]}</a></div>`});html+='</div>'});
+groups.forEach(g=>{let items=f.filter(d=>d.cat===g);if(!items.length)return;html+=`<div class="box ${g}"><div class="head"><div>${heads[g][0]}<small>${heads[g][1]}</small></div><span class="count">${items.length} updates</span></div>`;items.forEach(d=>{let target=d.internal?'':'target="_blank"';html+=`<div class="item"><div><b>${d.title} ${d.isNew?'<span class="new">NEW</span>':''}</b><br><small>📅 ${d.date}</small></div><a class="btn" href="${d.link}" ${target}>${btns[g]}</a></div>`});html+='</div>'});
 document.getElementById('list').innerHTML=html||'<div style="text-align:center;padding:24px;background:#fff;border-radius:16px">No result found</div>';
 document.getElementById('c1').innerText=DATA.filter(d=>d.cat=='form').length;document.getElementById('c2').innerText=DATA.filter(d=>d.cat=='admit').length;document.getElementById('c3').innerText=DATA.filter(d=>d.cat=='result').length;document.getElementById('c4').innerText=DATA.filter(d=>d.cat=='scheme').length;
 }
