@@ -155,15 +155,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-2;background:
 <p>Resize, Compress, Convert, PDF - Fast, Free & Secure in your Browser</p>
 </div>
 
-<div style="max-width:1000px;margin:0 auto;padding:0 14px">
-<div class="tabs-wrap"><div class="tabs"><div class="tab active" data-cat="all">All Tools</div><div class="tab" data-cat="compress">Compress & Resize</div><div class="tab" data-cat="pdf">PDF Tools</div><div class="tab" data-cat="id">ID & Govt</div><div class="tab" data-cat="bg">BG & Edit</div><div class="tab" data-cat="image">Image Tools</div><div class="tab" data-cat="calculator">Calculators</div></div></div>
-<div class="search-wrap"><div class="search-box"><span class="search-icon">🔍</span><input id="toolSearch" placeholder="Search tools... e.g. 20kb, pdf, passport"><span id="clearSearch" class="clear-btn">✕</span></div></div>
-<div id="noResult">No tools found</div>
-</div>
 
 <!-- SARKARI SAATHI -START -->
 <style>
-.saathi-card{transition:all .25s ease;cursor:pointer;position:relative;overflow:hidden}
+.saathi-card{margin-bottom:32px;transition:all .25s ease;cursor:pointer;position:relative;overflow:hidden}
 .saathi-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,23,42,.10)!important;border-color:#C7D2FE!important}
 .saathi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4F46E5,#06B6D4,#22C55E)}
 .saathi-mini{transition:all .2s ease}
@@ -178,6 +173,33 @@ body::before{content:'';position:fixed;inset:0;z-index:-2;background:
 @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
 .live-text{animation:blinkText 1.4s infinite}
 @keyframes blinkText{0%,100%{opacity:1}50%{opacity:.55}}
+/* Mobile + Laptop */
+@media (max-width: 720px){
+  .saathi-card{
+    padding: 18px 14px !important;
+    text-align: center !important;
+  }
+  .saathi-card h2{
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+  .saathi-card p{
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+  .saathi-card a{
+    width: 100% !important;
+    display: block !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (min-width: 721px){
+  .saathi-card{
+    padding: 26px 22px !important;
+  }
+}
 </style>
 
 <div style="max-width:1100px;margin:18px auto 4px;padding:0 12px">
@@ -222,6 +244,14 @@ body::before{content:'';position:fixed;inset:0;z-index:-2;background:
 </a>
 </div>
 <!-- SARKARI SAATHI END -->
+
+<div style="max-width:1000px;margin:0 auto;padding:0 14px">
+<div class="tabs-wrap"><div class="tabs"><div class="tab active" data-cat="all">All Tools</div><div class="tab" data-cat="compress">Compress & Resize</div><div class="tab" data-cat="pdf">PDF Tools</div><div class="tab" data-cat="id">ID & Govt</div><div class="tab" data-cat="bg">BG & Edit</div><div class="tab" data-cat="image">Image Tools</div><div class="tab" data-cat="calculator">Calculators</div></div></div>
+<div class="search-wrap"><div class="search-box"><span class="search-icon">🔍</span><input id="toolSearch" placeholder="Search tools... e.g. 20kb, pdf, passport"><span id="clearSearch" class="clear-btn">✕</span></div></div>
+<div id="noResult">No tools found</div>
+</div>
+
+
 
 <div class="grid" id="toolGrid"></div>
 
