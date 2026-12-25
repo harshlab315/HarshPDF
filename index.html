@@ -2,342 +2,282 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>KaagazPro - Free Online Tools for Images, PDF & Documents</title>
-<meta name="description" content="KaagazPro - Free tools to resize photo to 20KB, compress image, JPG to PDF, PDF tools. Private by design, files stay on device.">
+<title>KaagazPro - Every Document Tool. One Trusted Platform.</title>
+<meta name="description" content="KaagazPro - Free tools to resize photo to 20KB, compress image, JPG to PDF, PDF tools and Sarkari updates. Private by design, files stay on device.">
 <link rel="canonical" href="https://kaagazpro.co.in/">
 <link rel="stylesheet" href="css/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6640527517870664" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="images/logo.jpeg">
 <style>
-:root{
- --primary:#4f46e5;--primary2:#06b6d4;--primary3:#8b5cf6;
- --bg:#f8f9ff;--card:#ffffff;--border:#e6e8ef;--border-strong:#d4d7e5;
- --text:#0f172a;--muted:#64748b;--muted-2:#94a3b8;
- --shadow-sm:0 1px 3px rgba(0,0,0,.05);--shadow:0 8px 24px rgba(79,70,229,.08);--shadow-lg:0 18px 32px rgba(0,0,0,.12);
- --radius:16px;--radius-lg:20px;--radius-full:999px;
-}
+:root{--primary:#4f46e5;--primary2:#06b6d4;--primary3:#8b5cf6;--bg:#f8f9ff;--border:#e6e8ef;--text:#0f172a;--muted:#64748b;--muted-2:#94a3b8;--shadow-sm:0 1px 3px rgba(0,0,0,.05);--radius-lg:20px;--radius-full:999px}
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100vw}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;position:relative}
-body::before{content:'';position:fixed;inset:0;z-index:-2;background:
- radial-gradient(600px 400px at 10% 5%, rgba(79,70,229,.08), transparent 70%),
- radial-gradient(500px 350px at 90% 10%, rgba(6,182,214,.08), transparent 70%),
- radial-gradient(700px 500px at 50% 90%, rgba(139,92,246,.06), transparent 70%),
- linear-gradient(180deg,#f8f9ff 0%, #ffffff 100%);pointer-events:none}
-.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg-blobs div{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
-.blob1{width:320px;height:320px;background:linear-gradient(135deg,#4f46e520,#06b6d420);top:80px;left:-60px}
-.blob2{width:280px;height:280px;background:linear-gradient(135deg,#8b5cf620,#ec489920);top:400px;right:-80px}
-.blob3{width:400px;height:400px;background:linear-gradient(135deg,#06b6d415,#4f46e515);bottom:200px;left:20%}
-.site-header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(79,70,229,.12);display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 16px;box-shadow:0 1px 0 rgba(79,70,229,.06), 0 8px 24px rgba(0,0,0,.03)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 10% 5%,rgba(79,70,229,.08),transparent 70%),radial-gradient(500px 350px at 90% 10%,rgba(6,182,214,.08),transparent 70%),radial-gradient(700px 500px at 50% 90%,rgba(139,92,246,.06),transparent 70%),linear-gradient(180deg,#f8f9ff,#fff);pointer-events:none}
+.site-header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.85);backdrop-filter:blur(18px);border-bottom:1px solid rgba(79,70,229,.12);display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 16px}
+@media(min-width:980px){.site-header{padding:0 40px}}
 .logo-wrap{display:flex;align-items:center;gap:10px}
 .logo-mark{height:34px;width:34px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 10px rgba(79,70,229,.2)}
-.logo-text{font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px;letter-spacing:-.3px;color:var(--text)}
+.logo-text{font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px;letter-spacing:-.3px}
 .logo-text span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--text);transition:.18s ease;box-shadow:var(--shadow-sm)}
-.icon-btn:hover{background:#eef2ff;border-color:#c7d2fe;transform:translateY(-1px)}
-
-
-.dots-grid{display:grid;grid-template-columns:repeat(3,5px);grid-template-rows:repeat(3,5px);gap:4px;justify-content:center;align-content:center}
-.dots-grid span{width:5px;height:5px;background:#111827;border-radius:50%;display:block}
-
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;cursor:pointer;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm)}
+.dots-grid{display:grid;grid-template-columns:repeat(3,5px);gap:4px}.dots-grid span{width:5px;height:5px;background:#111827;border-radius:50%}
 #leftDrawer,#rightDrawer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.45);backdrop-filter:blur(10px)}
-.left-box{position:absolute;left:0;top:0;width:92%;max-width:360px;height:100%;background:#fff;border-right:1px solid var(--border);overflow-y:auto;animation:slideLeft .24s ease}
-.right-box{position:absolute;right:0;top:0;width:92%;max-width:340px;height:100%;background:#fff;border-left:1px solid var(--border);overflow-y:auto;animation:slideRight .24s ease}
-@keyframes slideLeft{from{transform:translateX(-12px)}to{transform:translateX(0)}}@keyframes slideRight{from{transform:translateX(12px)}to{transform:translateX(0)}}@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.left-box{position:absolute;left:0;top:0;width:92%;max-width:360px;height:100%;background:#fff;overflow-y:auto}
+.right-box{position:absolute;right:0;top:0;width:92%;max-width:340px;height:100%;background:#fff;overflow-y:auto}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 16px;border-bottom:1px solid var(--border)}
 .drawer-title{margin:0;font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);font-weight:800}
-.drawer-close{font-size:22px;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}.drawer-close:hover{background:#f3f4f6}
-.d-tool{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;text-decoration:none;color:#334155;font-size:13px;font-weight:600;margin:4px 10px;border:1px solid transparent;transition:.15s}
-.d-tool:hover{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-color:#c7d2fe;color:var(--primary)}
-.d-link{display:block;padding:11px 12px;border-radius:10px;text-decoration:none;color:#334155;font-size:13.5px;font-weight:600;margin:3px 10px}
-.d-link:hover{background:#f3f4f6;color:var(--text)}
-.hero{text-align:center;padding:48px 16px 16px;max-width:780px;margin:0 auto;position:relative}
-.hero::before{content:'';position:absolute;top:20px;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse at center, rgba(79,70,229,.12), rgba(6,182,214,.08) 50%, transparent 70%);border-radius:50%;filter:blur(20px);pointer-events:none}
-.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffffff,#eef2ff);border:1px solid #c7d2fe;color:#4338ca;padding:8px 16px;border-radius:var(--radius-full);font-size:11px;font-weight:700;letter-spacing:.03em;box-shadow:0 2px 12px rgba(79,70,229,.12)}
-.badge::before{content:'';width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,.15);display:inline-block}
-.hero h1{font-family:'Plus Jakarta Sans';font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-1px;margin:20px 0 0;font-weight:800;color:var(--text);position:relative}
-.hero-gradient{background:linear-gradient(90deg,#4f46e5 0%,#06b6d4 50%,#8b5cf6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{color:var(--muted);font-size:14.8px;margin:16px auto 0;max-width:540px;line-height:1.6;font-weight:500}
-.tabs-wrap{overflow-x:auto;scrollbar-width:none;margin:32px 0 16px;-webkit-overflow-scrolling:touch}.tabs-wrap::-webkit-scrollbar{display:none}
-.tabs{display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;width:max-content;margin:0 auto;padding:6px;background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:var(--radius-full);box-shadow:var(--shadow-sm);backdrop-filter:blur(10px)}
-@media(min-width:900px){.tabs{justify-content:center;width:auto;flex-wrap:wrap}}
-.tab{padding:8px 16px;border:1px solid transparent;border-radius:var(--radius-full);font-size:12.5px;font-weight:600;cursor:pointer;background:transparent;font-family:'Inter';white-space:nowrap;color:#4b5563;transition:all .18s ease}
-.tab:hover{background:#fff;color:var(--text);box-shadow:var(--shadow-sm)}
-.tab.active{background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff;box-shadow:0 4px 12px rgba(15,23,42,.2)}
-.search-wrap{max-width:560px;margin:0 auto 20px}
-.search-box{background:rgba(255,255,255,.9);border:1.5px solid var(--border);border-radius:18px;display:flex;align-items:center;box-shadow:0 4px 20px rgba(79,70,229,.06);height:54px;transition:.2s ease;padding:0 6px 0 16px;backdrop-filter:blur(10px)}
-.search-box:focus-within{border-color:#a5b4fc;box-shadow:0 0 0 4px #eef2ff, 0 8px 24px rgba(79,70,229,.12)}
-.search-box input{width:100%;padding:12px 8px;border:none;outline:none;font-size:14.5px;font-family:'Inter';background:transparent;color:var(--text)}
-.search-icon{color:var(--primary);font-size:16px}
-.clear-btn{padding:8px 12px;cursor:pointer;display:none;color:var(--muted);border-radius:10px}.clear-btn:hover{background:#f3f4f6}
+.drawer-close{font-size:22px;cursor:pointer;width:32px;height:32px;display:grid;place-items:center}
+.d-tool{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;text-decoration:none;color:#334155;font-size:13px;font-weight:600;margin:4px 10px}
+.d-tool:hover{background:#eef2ff;color:var(--primary)}
+.d-link{display:block;padding:11px 12px;text-decoration:none;color:#334155;font-size:13.5px;font-weight:600;margin:3px 10px}
+.hero{text-align:center;padding:32px 16px 8px;max-width:800px;margin:0 auto}
+@media(min-width:980px){.hero{padding:52px 16px 12px}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:7px 14px;border-radius:var(--radius-full);font-size:10.5px;font-weight:800;letter-spacing:.12em;box-shadow:0 2px 12px rgba(79,70,229,.12)}
+.badge::before{content:'';width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+.hero h1{font-family:'Plus Jakarta Sans';font-size:clamp(28px,5vw,48px);line-height:1.08;letter-spacing:-1px;margin:16px 0 0;font-weight:800}
+.hero-gradient{background:linear-gradient(90deg,#4f46e5,#06b6d4 50%,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:14.5px;margin:12px auto 0;max-width:560px;line-height:1.6;font-weight:500}
+.search-wrap{max-width:600px;margin:22px auto 0;padding:0 16px;position:relative;z-index:50}
+.search-box{background:#fff;border:1.5px solid var(--border);border-radius:18px;display:flex;align-items:center;box-shadow:0 4px 20px rgba(79,70,229,.06);height:56px;padding:0 6px 0 16px}
+.search-box:focus-within{border-color:#a5b4fc;box-shadow:0 0 0 4px #eef2ff}
+.search-box input{width:100%;padding:12px 8px;border:none;outline:none;font-size:14.5px;font-family:'Inter';background:transparent}
+.clear-btn{padding:8px 12px;cursor:pointer;display:none;color:var(--muted)}
+#searchResults{display:none;position:absolute;left:16px;right:16px;top:62px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.14);max-height:340px;overflow-y:auto;padding:6px}
+#searchResults a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--text)}
+#searchResults a:hover{background:#eef2ff}
+#searchResults b{font-size:13.5px;display:block}#searchResults small{font-size:11.5px;color:var(--muted)}
+.s-ico{width:38px;height:38px;min-width:38px;border-radius:10px;background:#eef2ff;display:grid;place-items:center;font-size:17px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px;max-width:600px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:980px){.chips{justify-content:center;overflow:visible;flex-wrap:wrap}}
+.chip{white-space:nowrap;font-size:12px;font-weight:600;color:#4338ca;background:#fff;border:1px solid #c7d2fe;padding:7px 13px;border-radius:999px;cursor:pointer}
+.saathi-wrap{max-width:1100px;margin:22px auto 4px;padding:0 16px}
+.saathi-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 18px;box-shadow:0 4px 20px rgba(15,23,42,.04);text-decoration:none;position:relative;overflow:hidden;transition:.2s}
+@media(min-width:980px){.saathi-card{padding:22px 26px}}
+.saathi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#22c55e)}
+.saathi-card:hover{transform:translateY(-2px);border-color:#c7d2fe;box-shadow:0 12px 30px rgba(15,23,42,.10)}
+.saathi-logo{width:50px;height:50px;min-width:50px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px}
+.saathi-card h2{margin:0;font-size:18px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;color:#dc2626;background:#fef2f2;border:1px solid #fecaca;padding:3px 8px;border-radius:20px;letter-spacing:.06em}
+.live i{width:7px;height:7px;background:#dc2626;border-radius:50%;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.saathi-card p{margin:4px 0 0;font-size:12.8px;color:#64748b;line-height:1.5}
+.saathi-card p b{color:#0f172a}
+.saathi-tags{margin-top:8px;font-size:10.5px;font-weight:700;color:#4338ca;letter-spacing:.03em;line-height:1.6}
+.saathi-arrow{margin-left:auto;width:38px;height:38px;min-width:38px;border-radius:50%;background:#0f172a;color:#fff;display:grid;place-items:center;font-size:16px}
+.tabs-wrap{overflow-x:auto;scrollbar-width:none;margin:24px 0 4px}.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:8px;width:max-content;margin:0 auto;padding:6px;background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:var(--radius-full)}
+@media(min-width:980px){.tabs{flex-wrap:wrap;justify-content:center;width:auto;max-width:900px}}
+.tab{padding:8px 16px;border-radius:var(--radius-full);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;color:#4b5563}
+.tab.active{background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1100px;margin:16px auto 0;padding:0 16px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px 14px 14px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.04);position:relative}
+@media(min-width:980px){.card{padding:20px 18px 16px}}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(79,70,229,.12);border-color:#c7d2fe}
+.card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;margin-bottom:11px}
+.card h3{margin:0 0 5px;font-family:'Plus Jakarta Sans';font-size:14px;font-weight:700;line-height:1.3}
+.card p{margin:0;font-size:12px;color:var(--muted);line-height:1.5;font-weight:500;flex:1}
+.card .act{margin-top:11px;font-size:12px;font-weight:700;color:var(--primary)}
+.tag{position:absolute;top:12px;right:12px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#b45309;background:#fef3c7;padding:3px 7px;border-radius:20px}
 #noResult{display:none;text-align:center;padding:32px;color:var(--muted);font-size:13.5px}
-.grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;max-width:1100px;margin:20px auto 0;padding:0 16px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
-.card{background:linear-gradient(180deg,#ffffff 0%, #fcfcff 100%);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 18px 16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);position:relative;min-height:152px;overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary2),var(--primary3));opacity:0;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(79,70,229,.12), 0 4px 12px rgba(0,0,0,.06);border-color:#c7d2fe}
-.card:hover::before{opacity:1}
-.card .top{margin-bottom:14px}
-.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff}
-.card:nth-child(3n+1) .ico{background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
-.card:nth-child(3n+2) .ico{background:linear-gradient(135deg,#f0fdfa,#ccfbf1)}
-.card:nth-child(3n+3) .ico{background:linear-gradient(135deg,#fdf4ff,#fae8ff)}
-.card h3{margin:0 0 6px;font-family:'Plus Jakarta Sans';font-size:15px;font-weight:700;letter-spacing:-.2px;color:var(--text);line-height:1.3}
-.card p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.55;font-weight:500;flex:1}
-.card .act{margin-top:14px;font-size:12.5px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:5px}
-.card:hover .act{gap:8px;color:#4338ca}
 .sec{max-width:1100px;margin:64px auto;padding:0 16px}
-.sec h2{font-family:'Plus Jakarta Sans';font-size:23px;font-weight:800;letter-spacing:-.5px;margin:0 0 8px}
-.sec h2::after{content:'';display:block;width:36px;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:10px;margin-top:8px}
-.sec p.sub{color:var(--muted);font-size:13.5px;margin:0 0 22px;line-height:1.5;font-weight:500}
-.steps,.why{display:grid;grid-template-columns:repeat(1,1fr);gap:16px}
-@media(min-width:720px){.steps,.why{grid-template-columns:repeat(3,1fr);gap:18px}}
-.step,.w-card{background:linear-gradient(180deg,#fff 0%, #fbfcff 100%);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm);transition:.2s ease;position:relative;overflow:hidden}
-.step::before,.w-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle, rgba(79,70,229,.08), transparent 70%);border-radius:50%}
-.step:hover,.w-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#c7d2fe}
-.step b{width:36px;height:36px;background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;margin-bottom:14px}
-.step h4,.w-card h4{margin:0 0 8px;font-size:14.5px;font-weight:700}
-.step p,.w-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0;font-weight:500}
-.w-card .w-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;display:grid;place-items:center;font-size:20px;margin-bottom:12px}
-.faq-item{border:1px solid var(--border);border-radius:16px;margin:12px 0;background:#fff;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s ease}
-.faq-item:hover{border-color:#c7d2fe}
-.faq-q{padding:18px 20px;font-weight:600;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text)}
-.faq-q span{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:14px;color:var(--muted);flex-shrink:0;transition:.2s;background:#f8f9ff}
-.faq-item.open .faq-q span{transform:rotate(45deg);background:linear-gradient(135deg,var(--primary),var(--primary3));color:#fff;border-color:var(--primary)}
+.sec-head{text-align:center;max-width:660px;margin:0 auto 28px}
+.sec-head .kicker{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;padding:6px 13px;border-radius:999px}
+.sec-head h2{font-family:'Plus Jakarta Sans';font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.6px;margin:14px 0 8px;line-height:1.2}
+.sec-head p{color:#64748b;font-size:14px;line-height:1.6;margin:0;font-weight:500}
+.trust-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:0 auto 26px}
+@media(min-width:720px){.trust-strip{grid-template-columns:repeat(4,1fr)}}
+.trust-box{background:#fff;border:1px solid #e6e8ef;border-radius:18px;padding:18px 12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.trust-box b{display:block;font-family:'Plus Jakarta Sans';font-size:24px;font-weight:800;background:linear-gradient(90deg,#4f46e5,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.trust-box span{font-size:11px;font-weight:700;color:#64748b;letter-spacing:.02em}
+.why2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.why2{grid-template-columns:repeat(3,1fr);gap:20px}}
+.why-card{background:#fff;border:1px solid #e6e8ef;border-radius:22px;padding:26px 22px;position:relative;overflow:hidden;transition:.22s;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.why-card:nth-child(1)::before{background:linear-gradient(90deg,#4f46e5,#8b5cf6)}
+.why-card:nth-child(2)::before{background:linear-gradient(90deg,#06b6d4,#22c55e)}
+.why-card:nth-child(3)::before{background:linear-gradient(90deg,#f59e0b,#ec4899)}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(79,70,229,.13);border-color:#c7d2fe}
+.why-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.why-card:nth-child(1) .why-ico{background:#eef2ff}.why-card:nth-child(2) .why-ico{background:#ecfeff}.why-card:nth-child(3) .why-ico{background:#fff7ed}
+.why-card h4{margin:0 0 8px;font-family:'Plus Jakarta Sans';font-size:17px;font-weight:800;letter-spacing:-.3px}
+.why-card>p{font-size:13px;color:#64748b;line-height:1.65;margin:0 0 16px;font-weight:500}
+.why-card ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px dashed #e2e8f0}
+.why-card li{font-size:12.8px;font-weight:600;color:#334155;padding:5px 0 5px 24px;position:relative}
+.why-card li::before{content:'✓';position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:10px;font-weight:900;display:grid;place-items:center}
+.steps2{display:grid;grid-template-columns:1fr;gap:14px;position:relative}
+@media(min-width:820px){.steps2{grid-template-columns:repeat(3,1fr);gap:20px}.steps2::before{content:'';position:absolute;top:34px;left:18%;right:18%;border-top:2px dashed #c7d2fe;z-index:0}}
+.step2{background:#fff;border:1px solid #e6e8ef;border-radius:22px;padding:24px 22px;text-align:center;position:relative;z-index:1;transition:.2s}
+.step2:hover{transform:translateY(-4px);border-color:#c7d2fe;box-shadow:0 14px 30px rgba(79,70,229,.10)}
+.step2 .num{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#111827,#312e81);color:#fff;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-size:18px;font-weight:800;box-shadow:0 8px 20px rgba(49,46,129,.28);border:4px solid #eef2ff}
+.step2 .s-emoji{font-size:22px;display:block;margin-bottom:8px}
+.step2 h4{margin:0 0 7px;font-family:'Plus Jakarta Sans';font-size:15.5px;font-weight:800}
+.step2 p{font-size:13px;color:#64748b;line-height:1.65;margin:0;font-weight:500}
+.faq-wrap{max-width:800px;margin:0 auto}
+.faq-item{border:1px solid var(--border);border-radius:16px;margin:12px 0;background:#fff;box-shadow:var(--shadow-sm)}
+.faq-q{padding:18px 20px;font-weight:600;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-q span{width:26px;height:26px;min-width:26px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);background:#f8f9ff}
 .faq-a{display:none;padding:0 20px 18px;font-size:13.2px;color:#475569;line-height:1.65}
 .faq-item.open .faq-a{display:block}
-.faq-item.open{background:linear-gradient(180deg,#ffffff,#f8f9ff);border-color:#c7d2fe}
-.pro-footer{background:linear-gradient(180deg,#0f1117 0%, #151525 100%);color:#9ca3af;padding:48px 18px 16px;border-top:1px solid #1f2330;margin-top:72px;position:relative;overflow:hidden}
+.pro-footer{background:linear-gradient(180deg,#0f1117,#151525);color:#9ca3af;padding:48px 18px 16px;margin-top:72px;position:relative}
 .pro-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#8b5cf6)}
 .foot-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
-@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px} .foot-grid .about{grid-column:1/-1}}
-@media(max-width:520px){.foot-grid{grid-template-columns:1fr;gap:26px}}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid .about{grid-column:1/-1}}
+@media(max-width:520px){.foot-grid{grid-template-columns:1fr}}
 .pro-footer h4{color:#fff;font-size:11px;font-weight:800;margin:0 0 16px;letter-spacing:.1em}
-.pro-footer a{display:block;color:#9ca3af;text-decoration:none;font-size:13px;margin:10px 0;font-weight:500;transition:.15s}
-.pro-footer a:hover{color:#fff;transform:translateX(2px)}
+.pro-footer a{display:block;color:#9ca3af;text-decoration:none;font-size:13px;margin:10px 0;font-weight:500}
+.pro-footer a:hover{color:#fff}
 .pro-footer p{font-size:12.5px;line-height:1.65;margin:8px 0;color:#8a8fa3}
 .foot-bottom{border-top:1px solid #1f2330;margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#6b7280;max-width:1100px;margin-inline:auto}
-#secure-badge{position:fixed;bottom:18px;right:18px;z-index:9999;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);color:#3730a3;border:1px solid #c7d2fe;padding:11px 16px;border-radius:100px;font-family:'Inter';font-size:11.5px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(79,70,229,.18);cursor:pointer;transition:.2s}
-#secure-badge:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,70,229,.24)}
-.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,.18), 0 0 10px rgba(34,197,94,.5);animation:blink 2.4s infinite}
-@media(max-width:600px){#secure-badge{bottom:12px;right:12px;left:12px;width:auto;justify-content:center}}
+#secure-badge{position:fixed;bottom:16px;right:16px;z-index:9999;background:rgba(255,255,255,.96);color:#3730a3;border:1px solid #c7d2fe;padding:9px 13px;border-radius:100px;font-size:11px;font-weight:700;display:flex;gap:7px;align-items:center;box-shadow:0 8px 24px rgba(79,70,229,.18);cursor:pointer}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:blink 2.4s infinite}
 #trustModal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.5);backdrop-filter:blur(12px)}
-.trust-box{background:linear-gradient(180deg,#fff,#f8f9ff);max-width:440px;width:92%;margin:10% auto;border-radius:20px;padding:26px;border:1px solid #e0e7ff;box-shadow:0 24px 64px rgba(0,0,0,.22);font-family:'Inter';animation:pop .22s ease}
+.trust-box{background:linear-gradient(180deg,#fff,#f8f9ff);max-width:440px;width:92%;margin:10% auto;border-radius:20px;padding:26px;border:1px solid #e0e7ff}
 </style>
 </head>
 <body>
-<div class="bg-blobs"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div></div>
-
 <nav class="site-header">
-<div class="logo-wrap">
-<div class="icon-btn" id="openLeft" title="All Tools">
-  <div class="dots-grid">
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
-    <span></span><span></span><span></span>
-  </div>
-</div>
-<div class="logo-wrap" style="gap:8px"><img src="images/logo.jpeg" class="logo-mark" alt="KaagazPro"><div class="logo-text">Kaagaz<span>Pro</span></div></div>
-</div>
+<div class="logo-wrap"><div class="icon-btn" id="openLeft" title="All Tools"><div class="dots-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="logo-wrap" style="gap:8px"><img src="images/logo.jpeg" class="logo-mark" alt="KaagazPro"><div class="logo-text">Kaagaz<span>Pro</span></div></div></div>
 <div class="icon-btn" id="openRight" title="Menu">☰</div>
 </nav>
-
 <div id="leftDrawer"><div class="left-box"><div class="drawer-head"><h4 class="drawer-title">ALL TOOLS</h4><span id="closeLeft" class="drawer-close">×</span></div><div id="leftTools" style="padding:10px 0 16px"></div></div></div>
-<div id="rightDrawer"><div class="right-box"><div class="drawer-head"><h4 class="drawer-title">MENU</h4><span id="closeRight" class="drawer-close">×</span></div><div style="padding:10px 0 16px"><a class="d-link" href="index.html">Home</a><a class="d-link" href="about.html">About Us</a><a class="d-link" href="contact.html">Contact Us</a><a class="d-link" href="privacy-policy.html">Privacy Policy</a><a class="d-link" href="terms.html">Terms & Conditions</a><a class="d-link" href="disclaimer.html">Disclaimer</a></div></div></div>
-
+<div id="rightDrawer"><div class="right-box"><div class="drawer-head"><h4 class="drawer-title">MENU</h4><span id="closeRight" class="drawer-close">×</span></div><div style="padding:10px 0 16px"><a class="d-link" href="index.html">Home</a><a class="d-link" href="saathi.html">Sarkari Saathi</a><a class="d-link" href="about.html">About Us</a><a class="d-link" href="contact.html">Contact Us</a><a class="d-link" href="privacy-policy.html">Privacy Policy</a><a class="d-link" href="terms.html">Terms & Conditions</a><a class="d-link" href="disclaimer.html">Disclaimer</a></div></div></div>
 <div id="trustModal"><div class="trust-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:15px;font-weight:800">Why people use KaagazPro</h3><span id="closeTrust" class="drawer-close">×</span></div><div style="margin-top:16px;font-size:13px;line-height:1.7;color:#334155"><p style="margin:0 0 10px">KaagazPro was built to make document work simple for everyone - students, job seekers, and professionals.</p><p style="margin:0 0 10px"><b>Privacy by design:</b> Your files are processed directly in your browser. They stay on your device and are never uploaded to any server.</p><p style="margin:0 0 14px"><b>Made for everyone:</b> Whether you need a photo resized to an exact KB, a PDF converted, or a background removed - you can do it here in one click without any technical knowledge.</p><p style="margin:0;background:#fff;border:1px dashed #c7d2fe;padding:10px 12px;border-radius:12px;text-align:center;font-weight:700;font-size:11.5px;color:#4338ca">Made in India • No login • No watermark • Free forever • No app required</p></div></div></div>
 
 <div class="hero">
-<div class="badge">Files stay on your device • Private by design • Works offline</div>
-<h1>All Tools for <span class="hero-gradient">All Documents</span><br>in One Place</h1>
-<p>Resize, Compress, Convert, PDF - Fast, Free & Secure in your Browser</p>
+<div class="badge">TRUSTED DOCUMENT PLATFORM</div>
+<h1>Every Document Tool.<br><span class="hero-gradient">One Trusted Platform.</span></h1>
+<p>Photo, PDF, Government Forms & More — Fast, Free and 100% Private.</p>
 </div>
 
-
-<!-- SARKARI SAATHI -START -->
-<style>
-.saathi-card{margin-bottom:32px;transition:all .25s ease;cursor:pointer;position:relative;overflow:hidden}
-.saathi-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,23,42,.10)!important;border-color:#C7D2FE!important}
-.saathi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4F46E5,#06B6D4,#22C55E)}
-.saathi-mini{transition:all .2s ease}
-.saathi-mini:hover{background:#EEF2FF!important;border-color:#6366F1!important;transform:translateY(-2px)}
-.saathi-mini:hover .saathi-title{color:#4338CA!important}
-.saathi-btn{transition:all .2s ease}
-.saathi-btn:hover{background:#1E293B!important}
-
-/* LIVE BLINK */
-.live-dot{width:8px;height:8px;background:#DC2626;border-radius:50%;display:inline-block;position:relative}
-.live-dot::after{content:"";position:absolute;inset:-4px;border:2px solid #DC2626;border-radius:50%;animation:ping 1.2s infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
-.live-text{animation:blinkText 1.4s infinite}
-@keyframes blinkText{0%,100%{opacity:1}50%{opacity:.55}}
-/* Mobile + Laptop */
-@media (max-width: 720px){
-  .saathi-card{
-    padding: 18px 14px !important;
-    text-align: center !important;
-  }
-  .saathi-card h2{
-    font-size: 20px !important;
-    line-height: 1.3 !important;
-  }
-  .saathi-card p{
-    font-size: 13px !important;
-    line-height: 1.6 !important;
-  }
-  .saathi-card a{
-    width: 100% !important;
-    display: block !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-  }
-}
-
-@media (min-width: 721px){
-  .saathi-card{
-    padding: 26px 22px !important;
-  }
-}
-</style>
-
-<div style="max-width:1100px;margin:18px auto 4px;padding:0 12px">
-<a href="saathi.html" style="text-decoration:none;display:block">
-<div class="saathi-card" style="background:#ffffff;border:1px solid #E2E8F0;border-radius:20px;padding:18px 18px 16px;box-shadow:0 4px 20px rgba(15,23,42,0.04)">
-
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-    <div style="display:flex;gap:12px;align-items:flex-start">
-      <div style="width:48px;height:48px;min-width:48px;background:linear-gradient(135deg,#4F46E5,#06B6D4);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;letter-spacing:-.5px">SS</div>
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <h2 style="margin:0;font-size:19px;font-weight:800;color:#0F172A;letter-spacing:-0.3px">Sarkari Saathi</h2>
-          <!-- LIVE BLINK BADGE -->
-          <span style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:#DC2626;background:#FEF2F2;border:1px solid #FECACA;padding:4px 8px;border-radius:20px"><span class="live-dot"></span><span class="live-text">LIVE UPDATES</span></span>
-        </div>
-        <p style="margin:5px 0 0;font-size:13px;color:#64748B;line-height:1.5">Sarkari updates, verified & on time.<br><span style="color:#0F172A;font-weight:600">Har mauka, sahi samay par - ek jagah.</span></p>
-      </div>
-    </div>
-    <span style="font-size:12px;font-weight:700;color:#4F46E5;white-space:nowrap;padding-top:4px">View All →</span>
-  </div>
-
-  <!-- 4 BOX - Emoji ki jagah Professional Icon -->
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px">
-    <div class="saathi-mini" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;text-align:center">
-      <div style="width:36px;height:36px;margin:0 auto;background:#DBEAFE;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#1D4ED8;font-size:13px">FORM</div><div class="saathi-title" style="font-size:12.5px;font-weight:700;color:#0F172A;margin-top:8px">Latest Forms</div><div style="font-size:11px;color:#64748B">Apply on time</div>
-    </div>
-    <div class="saathi-mini" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;text-align:center">
-      <div style="width:36px;height:36px;margin:0 auto;background:#FEF3C7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#B45309;font-size:13px">CARD</div><div class="saathi-title" style="font-size:12.5px;font-weight:700;color:#0F172A;margin-top:8px">Admit Card</div><div style="font-size:11px;color:#64748B">Download easily</div>
-    </div>
-    <div class="saathi-mini" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;text-align:center">
-      <div style="width:36px;height:36px;margin:0 auto;background:#DCFCE7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#15803D;font-size:13px">RESULT</div><div class="saathi-title" style="font-size:12.5px;font-weight:700;color:#0F172A;margin-top:8px">Results</div><div style="font-size:11px;color:#64748B">Check instantly</div>
-    </div>
-    <div class="saathi-mini" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;text-align:center">
-      <div style="width:36px;height:36px;margin:0 auto;background:#FCE7F3;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#BE185D;font-size:13px">YOJANA</div><div class="saathi-title" style="font-size:12.5px;font-weight:700;color:#0F172A;margin-top:8px">Yojana</div><div style="font-size:11px;color:#64748B">Know your benefits</div>
-    </div>
-  </div>
-
-  <div class="saathi-btn" style="text-align:center;background:#0F172A;color:#fff;padding:12px;border-radius:12px;font-weight:700;font-size:14px;margin-top:14px">Explore Sarkari Saathi →</div>
-  <p style="text-align:center;font-size:11px;color:#94A3B8;margin:9px 0 0">Trusted official links • Updated daily • 100% Free</p>
-
+<div class="search-wrap">
+<div class="search-box"><span>🔍</span><input id="toolSearch" placeholder="Search tools... e.g. 20kb, pdf, ssc form"><span id="clearSearch" class="clear-btn">✕</span></div>
+<div id="searchResults"></div>
 </div>
+<div class="chips" id="chips"></div>
+
+<div class="saathi-wrap">
+<a href="saathi.html" class="saathi-card">
+<div class="saathi-logo">SS</div>
+<div>
+<h2>Sarkari Saathi <span class="live"><i></i>LIVE UPDATES</span></h2>
+<p>Sarkari updates, verified & on time. <b>Har mauka, sahi samay par - ek jagah.</b></p>
+<div class="saathi-tags">LATEST FORMS &nbsp;•&nbsp; ADMIT CARD &nbsp;•&nbsp; RESULTS &nbsp;•&nbsp; YOJANA &nbsp;&nbsp;|&nbsp;&nbsp; Trusted official links • Updated daily • 100% Free</div>
+</div>
+<div class="saathi-arrow">→</div>
 </a>
 </div>
-<!-- SARKARI SAATHI END -->
 
 <div style="max-width:1000px;margin:0 auto;padding:0 14px">
-<div class="tabs-wrap"><div class="tabs"><div class="tab active" data-cat="all">All Tools</div><div class="tab" data-cat="compress">Compress & Resize</div><div class="tab" data-cat="pdf">PDF Tools</div><div class="tab" data-cat="id">ID & Govt</div><div class="tab" data-cat="bg">BG & Edit</div><div class="tab" data-cat="image">Image Tools</div><div class="tab" data-cat="calculator">Calculators</div></div></div>
-<div class="search-wrap"><div class="search-box"><span class="search-icon">🔍</span><input id="toolSearch" placeholder="Search tools... e.g. 20kb, pdf, passport"><span id="clearSearch" class="clear-btn">✕</span></div></div>
+<div class="tabs-wrap"><div class="tabs">
+<div class="tab active" data-cat="all">All Tools</div><div class="tab" data-cat="compress">Compress & Resize</div><div class="tab" data-cat="pdf">PDF Tools</div><div class="tab" data-cat="id">ID & Govt</div><div class="tab" data-cat="bg">BG & Edit</div><div class="tab" data-cat="image">Image Tools</div><div class="tab" data-cat="calculator">Calculators</div><div class="tab" data-cat="more">More</div>
+</div></div>
 <div id="noResult">No tools found</div>
 </div>
 
-
-
 <div class="grid" id="toolGrid"></div>
 
+<!-- HOW TO USE - ATTRACTIVE -->
 <div class="sec">
-<h2>How to use KaagazPro?</h2><p class="sub">Simple, fast and secure - your files stay on your device</p>
-<div class="steps">
-<div class="step"><b>1</b><h4>Select File</h4><p>Choose a photo or PDF from your device. The file stays on your device and is never uploaded.</p></div>
-<div class="step"><b>2</b><h4>Process in Browser</h4><p>The tool runs offline inside your browser. Resize, compress or convert instantly.</p></div>
-<div class="step"><b>3</b><h4>Download</h4><p>Download your final file. Close the tab and it is gone. No watermark, no signup required.</p></div>
+<div class="sec-head">
+<span class="kicker">HOW IT WORKS</span>
+<h2>How to use KaagazPro?<br><span class="hero-gradient">3 Steps. Done in Seconds.</span></h2>
+<p>Simple, fast and secure - your files stay on your device. No app, no login, no waiting.</p>
+</div>
+<div class="steps2">
+<div class="step2"><div class="num">1</div><span class="s-emoji">📁</span><h4>Select File</h4><p>Choose a photo or PDF from your device. The file stays on your device and is never uploaded.</p></div>
+<div class="step2"><div class="num">2</div><span class="s-emoji">⚙️</span><h4>Process in Browser</h4><p>The tool runs offline inside your browser. Resize, compress or convert instantly.</p></div>
+<div class="step2"><div class="num">3</div><span class="s-emoji">⬇️</span><h4>Download</h4><p>Download your final file. Close the tab and it is gone. No watermark, no signup required.</p></div>
 </div>
 </div>
 
+<!-- WHY KAAGAZPRO - ATTRACTIVE -->
 <div class="sec">
-<h2>Why KaagazPro?</h2><p class="sub">Built for everyone who works with documents</p>
-<div class="why">
-<div class="w-card"><div class="w-icon">🔒</div><h4>Your Files Stay Private</h4><p>Many online tools upload your files to a server. KaagazPro does not. Everything is processed directly in your browser. Your documents stay on your device, making it suitable for both personal and official use.</p></div>
-<div class="w-card"><div class="w-icon">🎯</div><h4>Perfect Size, Every Time</h4><p>Need a photo in exact KB, a specific dimension, or a print-ready format? Get the exact size you need in one click - whether for job portals, university forms, or office work - without trial and error.</p></div>
-<div class="w-card"><div class="w-icon">⚡</div><h4>Fast, Free and Simple</h4><p>No login, no watermark, no limits. Lightweight, fast, and works on slow connections. Works offline after the first load. Made in India with a focus on simplicity and privacy.</p></div>
+<div class="sec-head">
+<span class="kicker">WHY KAAGAZPRO</span>
+<h2>Why KaagazPro?<br><span class="hero-gradient">Built for Everyone Who Works With Documents</span></h2>
+<p>Students, job seekers and professionals trust KaagazPro for one simple reason - it just works, privately.</p>
+</div>
+<div class="trust-strip">
+<div class="trust-box"><b>100%</b><span>PRIVATE • ON-DEVICE</span></div>
+<div class="trust-box"><b>0</b><span>FILES UPLOADED</span></div>
+<div class="trust-box"><b>20+</b><span>FREE TOOLS</span></div>
+<div class="trust-box"><b>₹0</b><span>FOREVER • NO WATERMARK</span></div>
+</div>
+<div class="why2">
+<div class="why-card"><div class="why-ico">🔒</div><h4>Your Files Stay Private</h4><p>Many online tools upload your files to a server. KaagazPro does not. Everything is processed directly in your browser. Your documents stay on your device, making it suitable for both personal and official use.</p><ul><li>No server upload, ever</li><li>Safe for Aadhaar & official documents</li><li>Close the tab, file is gone</li></ul></div>
+<div class="why-card"><div class="why-ico">🎯</div><h4>Perfect Size, Every Time</h4><p>Need a photo in exact KB, a specific dimension, or a print-ready format? Get the exact size you need in one click - whether for job portals, university forms, or office work - without trial and error.</p><ul><li>Exact 20KB, 50KB, 100KB</li><li>Ready for job & university forms</li><li>No rejection for wrong size</li></ul></div>
+<div class="why-card"><div class="why-ico">⚡</div><h4>Fast, Free and Simple</h4><p>No login, no watermark, no limits. Lightweight, fast, and works on slow connections. Works offline after the first load. Made in India with a focus on simplicity and privacy.</p><ul><li>No login, no app required</li><li>Works offline after first load</li><li>Free forever, no hidden charges</li></ul></div>
 </div>
 </div>
 
 <div class="sec" id="faq">
-<h2>Frequently Asked Questions</h2>
+<div class="sec-head"><span class="kicker">FAQ</span><h2>Frequently Asked <span class="hero-gradient">Questions</span></h2><p>Everything you need to know before you start.</p></div>
+<div class="faq-wrap">
 <div class="faq-item"><div class="faq-q">Are my files uploaded to a server? <span>+</span></div><div class="faq-a">No. All tools run inside your browser. Your files stay on your device and are never uploaded.</div></div>
 <div class="faq-item"><div class="faq-q">How to resize photo to exact KB? <span>+</span></div><div class="faq-a">Open Resize Photo to KB tool, upload your photo, enter your desired size and download. You will get the exact size you need.</div></div>
 <div class="faq-item"><div class="faq-q">Is it free and is there a watermark? <span>+</span></div><div class="faq-a">Yes, completely free forever. No watermark, no signup and no usage limits.</div></div>
 <div class="faq-item"><div class="faq-q">Does it work on mobile? <span>+</span></div><div class="faq-a">Yes, fully responsive. Works on Android and iPhone without installing any app.</div></div>
 </div>
+</div>
 
 <footer class="pro-footer">
 <div class="foot-grid">
 <div class="about"><div style="display:flex;align-items:center;gap:8px;font-weight:800;color:#fff"><img src="images/logo.jpeg" style="height:26px;border-radius:6px" alt="logo"> KaagazPro</div><p>KaagazPro is an offline-first toolkit. Files are processed in your browser, not uploaded. Designed to be simple, private and useful for everyone.</p><p style="margin-top:12px;color:#fff;font-weight:700">Made with care in India</p><p>Private by design • No tracking • Free • No app required</p></div>
-<div><h4>PRODUCT</h4><a href="index.html">Home</a><a href="#toolGrid">All Tools</a><a href="#faq">FAQ</a></div>
+<div><h4>PRODUCT</h4><a href="index.html">Home</a><a href="saathi.html">Sarkari Saathi</a><a href="#toolGrid">All Tools</a><a href="#faq">FAQ</a></div>
 <div><h4>RESOURCES</h4><a href="tools/jpg-to-pdf/">JPG to PDF</a><a href="tools/pdf-to-jpg/">PDF to JPG</a><a href="tools/compressor.html">Compressor</a><a href="tools/resize.html">Resize to KB</a></div>
 <div><h4>COMPANY</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></div>
 </div>
 <div class="foot-bottom"><span>© 2026 KaagazPro</span><span>Private by design • Files stay on your device</span></div>
 </footer>
 
-<div id="secure-badge"><span class="dot"></span> Processed on device • Tap to learn more</div>
+<div id="secure-badge"><span class="dot"></span> On-device • Private</div>
 
 <script>
 const tools=[
- {name:"Resize Photo to KB",desc:"Resize to any KB - 20KB, 50KB, 100KB",icon:"🖼️",link:"tools/resize.html",cat:"compress"},
- {name:"Smart Compressor",desc:"Compress image without quality loss",icon:"⚡",link:"tools/compressor.html",cat:"compress"},
- {name:"Signature Resizer",desc:"Resize signature to exact KB size",icon:"✍️",link:"tools/signature.html",cat:"compress"},
- {name:"JPG to PDF",desc:"Combine JPG images to single PDF",icon:"📄",link:"tools/jpg-to-pdf/",cat:"pdf"},
- {name:"Merge PDF / Images",desc:"Combine images or PDFs into one file",icon:"🔗",link:"tools/merge-pdf.html",cat:"pdf"},
- {name:"PDF to JPG",desc:"Convert PDF pages to JPG images",icon:"🖼️",link:"tools/pdf-to-jpg/",cat:"pdf"},
- {name:"PDF to Word",desc:"Convert PDF to editable Word file",icon:"📝",link:"tools/pdf-to-word/",cat:"pdf"},
- {name:"Word to PDF",desc:"Convert Word document to PDF",icon:"📄",link:"tools/word-to-pdf/",cat:"pdf"},
- {name:"Aadhaar Photo Maker",desc:"Standard ID photo size maker",icon:"🪪",link:"tools/aadhaar.html",cat:"id"},
- {name:"Attendance Calculator",desc:"Calculate attendance %, how many you can miss & need to attend - 75% target",icon:"📊",link:"tools/attendence-calculator.html",cat:"calculator"},
- {name:"GST Calculator",desc:"Calculate GST, CGST, SGST & IGST",icon:"💵",link:"tools/gst-calculator.html",cat:"calculator"},
- {name:"Percentage Calculator",desc:"Calculate percentages with ease",icon:"%",link:"tools/percentage-calculator.html",cat:"calculator"},
- {name:"Passport Photo Maker",desc:"4x6 inch print ready photo sheet",icon:"👤",link:"tools/passport.html",cat:"id"},
- {name:"Background Remover",desc:"White or transparent background",icon:"🤍",link:"tools/bg-remover.html",cat:"bg image"},
- {name:"DPI Fixer",desc:"Make image high quality print ready",icon:"🎯",link:"tools/dpi.html",cat:"image"},
- {name:"Age Calculator",desc:"Calculate exact age in detail",icon:"🎂",link:"tools/age-calculator/",cat:"calculator"},
- {name:"EMI Calculator",desc:"Calculate EMI, interest & total",icon:"💰",link:"tools/emi-calculator/",cat:"calculator"},
- {name:"Bill Generator",desc:"Create invoice with logo & PDF",icon:"🧾",link:"tools/bill-generator/",cat:"calculator"},
- {name:"Password Generator",desc:"Strong password with strength check",icon:"🔐",link:"tools/password-generator/",cat:"image"},
+ {name:"Sarkari Saathi",desc:"Forms, Admit Card, Results & Yojana",icon:"🏛️",link:"saathi.html",cat:"id",key:"ssc upsc form admit card result yojana sarkari job vacancy",tag:"LIVE"},
+ {name:"Resize Photo to KB",desc:"Resize to any KB - 20KB, 50KB, 100KB",icon:"🖼️",link:"tools/resize.html",cat:"compress",key:"20kb 50kb photo size form",tag:"POPULAR"},
+ {name:"Smart Compressor",desc:"Compress image without quality loss",icon:"⚡",link:"tools/compressor.html",cat:"compress",key:"compress kb mb image"},
+ {name:"Signature Resizer",desc:"Resize signature to exact KB size",icon:"✍️",link:"tools/signature.html",cat:"compress id",key:"signature sign 10kb 20kb"},
+ {name:"JPG to PDF",desc:"Combine JPG images to single PDF",icon:"📄",link:"tools/jpg-to-pdf/",cat:"pdf",key:"jpg pdf photo pdf"},
+ {name:"Merge PDF / Images",desc:"Combine images or PDFs into one file",icon:"🔗",link:"tools/merge-pdf.html",cat:"pdf",key:"merge join pdf"},
+ {name:"PDF to JPG",desc:"Convert PDF pages to JPG images",icon:"🖼️",link:"tools/pdf-to-jpg/",cat:"pdf image",key:"pdf jpg image convert"},
+ {name:"PDF to Word",desc:"Convert PDF to editable Word file",icon:"📝",link:"tools/pdf-to-word/",cat:"pdf",key:"pdf word doc convert"},
+ {name:"Word to PDF",desc:"Convert Word document to PDF",icon:"📄",link:"tools/word-to-pdf/",cat:"pdf",key:"word pdf doc convert"},
+ {name:"Aadhaar Photo Maker",desc:"Standard ID photo size maker",icon:"🪪",link:"tools/aadhaar.html",cat:"id",key:"aadhaar pan id photo"},
+ {name:"Passport Photo Maker",desc:"4x6 inch print ready photo sheet",icon:"👤",link:"tools/passport.html",cat:"id",key:"passport photo print 4x6"},
+ {name:"Background Remover",desc:"White or transparent background",icon:"🤍",link:"tools/bg-remover.html",cat:"bg image",key:"background remove white transparent"},
+ {name:"DPI Fixer",desc:"Make image high quality print ready",icon:"🎯",link:"tools/dpi.html",cat:"image",key:"dpi 300 print quality"},
+ {name:"Age Calculator",desc:"Calculate exact age in detail",icon:"🎂",link:"tools/age-calculator/",cat:"calculator id",key:"age dob date of birth form"},
+ {name:"Attendance Calculator",desc:"Calculate attendance %, how many you can miss & need to attend - 75% target",icon:"📊",link:"tools/attendence-calculator.html",cat:"calculator",key:"attendance 75 percent college"},
+ {name:"GST Calculator",desc:"Calculate GST, CGST, SGST & IGST",icon:"💵",link:"tools/gst-calculator.html",cat:"calculator",key:"gst tax cgst sgst"},
+ {name:"Percentage Calculator",desc:"Calculate percentages with ease",icon:"%",link:"tools/percentage-calculator.html",cat:"calculator",key:"percentage marks percent"},
+ {name:"EMI Calculator",desc:"Calculate EMI, interest & total",icon:"💰",link:"tools/emi-calculator/",cat:"calculator",key:"emi loan interest"},
+ {name:"Bill Generator",desc:"Create invoice with logo & PDF",icon:"🧾",link:"tools/bill-generator/",cat:"more",key:"bill invoice receipt"},
+ {name:"Password Generator",desc:"Strong password with strength check",icon:"🔐",link:"tools/password-generator/",cat:"more",key:"password strong secure"},
 ];
-const grid=document.getElementById('toolGrid'),leftTools=document.getElementById('leftTools');
-function render(cat='all',q=''){
- let list=tools.filter(t=> (cat==='all'||t.cat.includes(cat)) && (t.name+t.desc).toLowerCase().includes(q.toLowerCase()));
- grid.innerHTML=list.map(t=>`<a href="${t.link}" class="card"><div class="top"><div class="ico">${t.icon}</div></div><h3>${t.name}</h3><p>${t.desc}</p><div class="act">Use Tool →</div></a>`).join('');
- document.getElementById('noResult').style.display=list.length?'none':'block';
- leftTools.innerHTML=tools.map(t=>`<a class="d-tool" href="${t.link}"><span>${t.icon}</span> ${t.name}</a>`).join('');
-}
+const grid=document.getElementById('toolGrid'),inp=document.getElementById('toolSearch'),clr=document.getElementById('clearSearch'),res=document.getElementById('searchResults');
+let curCat='all';
+function match(t,q){return (t.name+' '+t.desc+' '+(t.key||'')).toLowerCase().includes(q.toLowerCase())}
+function render(){let list=tools.filter(t=>curCat==='all'||t.cat.split(' ').includes(curCat));grid.innerHTML=list.map(t=>`<a href="${t.link}" class="card">${t.tag?`<span class="tag">${t.tag}</span>`:''}<div class="ico">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><div class="act">Use Tool →</div></a>`).join('');document.getElementById('noResult').style.display=list.length?'none':'block'}
 render();
-document.querySelectorAll('.tab').forEach(tab=>{tab.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');render(tab.dataset.cat,document.getElementById('toolSearch').value)}});
-const inp=document.getElementById('toolSearch'),clr=document.getElementById('clearSearch');
-inp.addEventListener('input',()=>{clr.style.display=inp.value?'block':'none';render(document.querySelector('.tab.active').dataset.cat,inp.value)});
-clr.onclick=()=>{inp.value='';clr.style.display='none';render(document.querySelector('.tab.active').dataset.cat,'')};
-const leftDrawer=document.getElementById('leftDrawer'),rightDrawer=document.getElementById('rightDrawer'),trustModal=document.getElementById('trustModal');
-document.getElementById('openLeft').onclick=()=>leftDrawer.style.display='block';
-document.getElementById('closeLeft').onclick=()=>leftDrawer.style.display='none';
-leftDrawer.onclick=e=>{if(e.target.id==='leftDrawer') leftDrawer.style.display='none'};
-document.getElementById('openRight').onclick=()=>rightDrawer.style.display='block';
-document.getElementById('closeRight').onclick=()=>rightDrawer.style.display='none';
-rightDrawer.onclick=e=>{if(e.target.id==='rightDrawer') rightDrawer.style.display='none'};
-document.getElementById('secure-badge').onclick=()=>trustModal.style.display='block';
-document.getElementById('closeTrust').onclick=()=>trustModal.style.display='none';
-trustModal.onclick=e=>{if(e.target.id==='trustModal') trustModal.style.display='none'};
-document.querySelectorAll('.faq-item').forEach(it=>{it.querySelector('.faq-q').onclick=()=>{it.classList.toggle('open');it.querySelector('.faq-q span').textContent=it.classList.contains('open')?'−':'+'}});
+document.getElementById('leftTools').innerHTML=tools.map(t=>`<a class="d-tool" href="${t.link}"><span>${t.icon}</span> ${t.name}</a>`).join('');
+document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');curCat=tab.dataset.cat;render()});
+inp.addEventListener('input',()=>{let q=inp.value.trim();clr.style.display=q?'block':'none';if(!q){res.style.display='none';return}let list=tools.filter(t=>match(t,q));res.innerHTML=list.length?list.map(t=>`<a href="${t.link}"><span class="s-ico">${t.icon}</span><span><b>${t.name}</b><small>${t.desc}</small></span></a>`).join(''):'<div style="padding:16px;text-align:center;color:#64748b;font-size:13px">No tools found</div>';res.style.display='block'});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))res.style.display='none'});
+clr.onclick=()=>{inp.value='';clr.style.display='none';res.style.display='none';inp.focus()};
+const chips=['20KB Photo','Signature','SSC Form','JPG to PDF','Passport','Age Calculator'];
+document.getElementById('chips').innerHTML=chips.map(c=>`<span class="chip">${c}</span>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{inp.value=c.textContent;inp.dispatchEvent(new Event('input'));inp.focus()});
+const L=document.getElementById('leftDrawer'),R=document.getElementById('rightDrawer'),M=document.getElementById('trustModal');
+openLeft.onclick=()=>L.style.display='block';closeLeft.onclick=()=>L.style.display='none';L.onclick=e=>{if(e.target===L)L.style.display='none'};
+openRight.onclick=()=>R.style.display='block';closeRight.onclick=()=>R.style.display='none';R.onclick=e=>{if(e.target===R)R.style.display='none'};
+document.getElementById('secure-badge').onclick=()=>M.style.display='block';closeTrust.onclick=()=>M.style.display='none';M.onclick=e=>{if(e.target===M)M.style.display='none'};
+document.querySelectorAll('.faq-item').forEach(it=>it.querySelector('.faq-q').onclick=()=>{it.classList.toggle('open');it.querySelector('.faq-q span').textContent=it.classList.contains('open')?'−':'+'});
 </script>
 </body>
 </html>
