@@ -110,6 +110,7 @@ a{text-decoration:none;color:inherit}.header,.wrap,.footer{position:relative;z-i
 <button class="dot-btn" id="dotBtn" aria-label="सभी दस्तावेज़ देखें">⋮</button>
 <div class="doc-menu" id="docMenu">
 <h3>सभी दस्तावेज़</h3>
+<a href="ration-card-ekyc.html"><span>🍚</span>राशन कार्ड e-KYC</a>
 <a href="voter-list-naam.html"><span>🗳️</span>वोटर लिस्ट में नाम देखें</a>
 <a href="aay-praman-patra.html"><span>📜</span>आय प्रमाण पत्र</a>
 <a href="jaati-praman-patra.html"><span>📜</span>जाति प्रमाण पत्र</a>
@@ -153,10 +154,7 @@ document.addEventListener('click',function(e){if(!docMenu.contains(e.target))doc
 <script>
 /* ============================================
    JAB KOI NAYI BAAT AAYE, YAHIN JODO
-   const KHABAR = [ ke turant neeche naya dabba
-   chipkao. Upar wali sabse pehle dikhegi.
-   Naya page bane to upar three dot wali list
-   me bhi ek line jodni hai.
+   const KHABAR = [ 
    ============================================ */
 const KHABAR = [
 
@@ -167,6 +165,15 @@ heading:"वोटर लिस्ट में नाम कैसे देख
 baat:"केवल वोटर कार्ड होना काफी नहीं है, मतदान तभी होगा जब नाम सूची में होगा। EPIC नंबर से एक मिनट में नाम देखा जा सकता है और मतदाता पर्ची भी डाउनलोड होती है। नाम न मिले तो फॉर्म 6 कैसे भरना है, पूरी जानकारी नीचे वाले पेज पर दी है।",
 button:"पूरी जानकारी पढ़ो →",
 link:"voter-list-naam.html"
+},
+
+{
+tag:"राशन कार्ड • e-KYC",
+lal:true,
+heading:"राशन कार्ड e-KYC मोबाइल से घर बैठे, बिल्कुल मुफ्त",
+baat:"एक बात बहुत लोग गलत समझ रहे हैं। e-KYC केवल मुखिया की नहीं, घर के हर सदस्य की अलग-अलग होती है। Mera eKYC ऐप से चेहरा दिखाकर घर बैठे हो जाती है, या राशन दुकान पर अंगूठा लगाकर। आखिरी तारीख को लेकर जो अफवाह घूम रही है, उसका सच भी नीचे वाले पेज पर लिखा है।",
+button:"पूरी जानकारी पढ़ो →",
+link:"ration-card-ekyc.html"
 },
 
 {
