@@ -1,180 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1">
-    <title>Disclaimer - KaagazPro</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6640527517870664" crossorigin="anonymous"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="images/logo.jpeg">
-    <style>
-        :root{
-         --primary:#4f46e5;--primary2:#06b6d4;--primary3:#8b5cf6;
-         --bg:#f8f9ff;--card:#ffffff;--border:#e6e8ef;--text:#0f172a;--muted:#64748b;
-         --shadow-sm:0 1px 3px rgba(0,0,0,.05);--shadow:0 8px 24px rgba(79,70,229,.08);--shadow-lg:0 18px 32px rgba(0,0,0,.12);
-         --radius-lg:20px;--radius-full:999px;
-        }
-        *{box-sizing:border-box}html,body{overflow-x:hidden}
-        body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;position:relative;line-height:1.7}
-        body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 400px at 10% 5%, rgba(79,70,229,.08), transparent 70%), radial-gradient(500px 350px at 90% 10%, rgba(6,182,214,.08), transparent 70%), linear-gradient(180deg,#f8f9ff 0%, #ffffff 100%);pointer-events:none}
-        .bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-        .bg-blobs div{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
-        .blob1{width:320px;height:320px;background:linear-gradient(135deg,#4f46e520,#06b6d420);top:80px;left:-60px}
-        .blob2{width:280px;height:280px;background:linear-gradient(135deg,#8b5cf620,#ec489920);top:400px;right:-80px}
-        .site-header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.85);backdrop-filter:blur(18px);border-bottom:1px solid rgba(79,70,229,.12);display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 16px}
-        .logo-wrap{display:flex;align-items:center;gap:10px}
-        .logo-mark{height:34px;width:34px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 10px rgba(79,70,229,.2)}
-        .logo-text{font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px;letter-spacing:-.3px}
-        .logo-text span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-        .icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;cursor:pointer;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm)}
-
-        /* HOME KE LIYE 9 DOT - 3x3 */
-        .dots-grid{display:grid;grid-template-columns:repeat(3,5px);grid-template-rows:repeat(3,5px);gap:4px;justify-content:center;align-content:center}
-        .dots-grid span{width:5px;height:5px;background:#111827;border-radius:50%;display:block}
-
-        /* INNER PAGES KE LIYE 3 DOT VERTICAL - FIXED */
-        .dots-grid.dots-3{
-          display:flex;
-          flex-direction:column;
-          gap:5px;
-          align-items:center;
-          justify-content:center;
-        }
-        .dots-grid.dots-3 span{
-          width:4px;
-          height:4px;
-          background:#111827;
-          border-radius:50%;
-          display:block;
-        }
-
-        #leftDrawer,#rightDrawer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.45);backdrop-filter:blur(10px)}
-        .left-box{position:absolute;left:0;top:0;width:92%;max-width:360px;height:100%;background:#fff;border-right:1px solid var(--border);overflow-y:auto}
-        .right-box{position:absolute;right:0;top:0;width:92%;max-width:340px;height:100%;background:#fff;border-left:1px solid var(--border);overflow-y:auto}
-        .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 16px;border-bottom:1px solid var(--border)}
-        .drawer-title{margin:0;font-size:10.5px;letter-spacing:.1em;color:#94a3b8;font-weight:800}
-        .drawer-close{font-size:22px;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
-        .d-tool,.d-link{display:flex;gap:10px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#334155;font-size:13px;font-weight:600;margin:4px 10px;border:1px solid transparent}
-        .d-tool:hover{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-color:#c7d2fe;color:var(--primary)}
-        .d-link:hover{background:#f3f4f6}
-        .page{max-width:860px;margin:28px auto;background:linear-gradient(180deg,#fff 0%, #fbfcff 100%);padding:32px 28px;border-radius:20px;border:1px solid var(--border);box-shadow:0 8px 32px rgba(79,70,229,.08);position:relative;overflow:hidden}
-        .page::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary2),var(--primary3))}
-        .page h1{font-family:'Plus Jakarta Sans';font-size:28px;margin:0 0 6px;letter-spacing:-.6px}
-        .page h2{font-family:'Plus Jakarta Sans';font-size:16px;margin:26px 0 10px;color:#0f172a;font-weight:800;letter-spacing:-.2px}
-        .page p,.page li{font-size:13.8px;color:#334155}
-        .page ul{padding-left:18px}
-        .badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e;padding:7px 14px;border-radius:var(--radius-full);font-size:11px;font-weight:700;letter-spacing:.02em}
-        .warn{background:linear-gradient(135deg,#fffbeb,#fff7ed);border-left:4px solid #f59e0b;padding:14px 16px;border-radius:12px;font-size:13px;margin:16px 0;border-top:1px solid #fde68a;border-right:1px solid #fde68a;border-bottom:1px solid #fde68a;color:#78350f}
-        .info-box{background:#f8f9ff;border:1px solid #e0e7ff;padding:14px 16px;border-radius:12px;margin:14px 0}
-        .pro-footer{background:linear-gradient(180deg,#0f1117 0%, #151525 100%);color:#9ca3af;padding:44px 18px 16px;margin-top:64px;border-top:1px solid #1f2330;position:relative}
-        .pro-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#8b5cf6)}
-        .foot-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
-        @media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr} .foot-grid .about{grid-column:1/-1}}
-        .pro-footer h4{color:#fff;font-size:11px;font-weight:800;margin:0 0 14px;letter-spacing:.08em}
-        .pro-footer a{display:block;color:#9ca3af;text-decoration:none;font-size:12.8px;margin:9px 0}
-        .pro-footer a:hover{color:#fff}
-        .foot-bottom{border-top:1px solid #1f2330;margin-top:32px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;max-width:1100px;margin-inline:auto}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1">
+<title>Disclaimer — KaagazPro</title>
+<meta name="description" content="KaagazPro is not a government website. Information on Kaagaz Info and Sarkari Saathi is for general guidance only. Always verify dates, fees and eligibility on the official portal.">
+<link rel="canonical" href="https://kaagazpro.co.in/disclaimer.html">
+<link rel="icon" href="images/logo.jpeg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6640527517870664" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#4f46e5;--primary2:#06b6d4;--primary3:#8b5cf6;--bg:#f8f9ff;--border:#e6e8ef;--text:#0f172a;--muted:#64748b;--shadow-sm:0 1px 3px rgba(0,0,0,.05)}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;position:relative;line-height:1.75}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 400px at 10% 5%,rgba(79,70,229,.08),transparent 70%),radial-gradient(500px 350px at 90% 10%,rgba(6,182,214,.08),transparent 70%),linear-gradient(180deg,#f8f9ff 0%,#ffffff 100%);pointer-events:none}
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-blobs div{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
+.blob1{width:320px;height:320px;background:linear-gradient(135deg,#4f46e520,#06b6d420);top:80px;left:-60px}
+.blob2{width:280px;height:280px;background:linear-gradient(135deg,#8b5cf620,#ec489920);top:400px;right:-80px}
+.site-header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.85);backdrop-filter:blur(18px);border-bottom:1px solid rgba(79,70,229,.12);display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 16px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-mark{height:34px;width:34px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 10px rgba(79,70,229,.2)}
+.logo-text{font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px;letter-spacing:-.3px}
+.logo-text span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;cursor:pointer;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow-sm)}
+.dots-grid.dots-3{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.dots-grid.dots-3 span{width:4px;height:4px;background:#111827;border-radius:50%;display:block}
+#leftDrawer,#rightDrawer{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.45);backdrop-filter:blur(10px)}
+.left-box{position:absolute;left:0;top:0;width:92%;max-width:360px;height:100%;background:#fff;border-right:1px solid var(--border);overflow-y:auto}
+.right-box{position:absolute;right:0;top:0;width:92%;max-width:340px;height:100%;background:#fff;border-left:1px solid var(--border);overflow-y:auto}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 16px;border-bottom:1px solid var(--border)}
+.drawer-title{margin:0;font-size:10.5px;letter-spacing:.1em;color:#94a3b8;font-weight:800}
+.drawer-close{font-size:22px;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
+.d-tool,.d-link{display:flex;gap:10px;padding:11px 12px;border-radius:12px;text-decoration:none;color:#334155;font-size:13px;font-weight:600;margin:4px 10px;border:1px solid transparent}
+.d-tool:hover{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-color:#c7d2fe;color:var(--primary)}
+.d-link:hover{background:#f3f4f6}
+.page{max-width:860px;margin:28px auto;background:linear-gradient(180deg,#fff 0%,#fbfcff 100%);padding:34px 28px;border-radius:20px;border:1px solid var(--border);box-shadow:0 8px 32px rgba(79,70,229,.08);position:relative;overflow:hidden}
+@media(max-width:600px){.page{margin:16px;padding:26px 19px}}
+.page::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary2),var(--primary3))}
+.page h1{font-family:'Plus Jakarta Sans';font-size:28px;margin:14px 0 6px;letter-spacing:-.6px}
+.page h2{font-family:'Plus Jakarta Sans';font-size:16.5px;margin:28px 0 10px;color:#0f172a;font-weight:800;letter-spacing:-.2px}
+.page p,.page li{font-size:14px;color:#334155}
+.page p{margin:0 0 11px}
+.page ul{padding-left:19px;margin:6px 0 12px}
+.page li{margin-bottom:6px}
+.page a{color:#4338ca;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e;padding:7px 14px;border-radius:999px;font-size:11px;font-weight:700}
+.meta{color:#64748b;font-size:12.5px;margin-top:4px;line-height:1.8}
+.warn{background:linear-gradient(135deg,#fef2f2,#fff7ed);border:1px solid #fecaca;border-left:4px solid #dc2626;padding:16px 18px;border-radius:13px;font-size:14px;line-height:1.75;margin:18px 0 4px;color:#7f1d1d}
+.info-box{background:#f8f9ff;border:1px solid #e0e7ff;padding:16px 18px;border-radius:12px;margin:16px 0;font-size:13.5px;line-height:1.9}
+.pro-footer{background:linear-gradient(180deg,#0f1117 0%,#151525 100%);color:#9ca3af;padding:44px 18px 16px;margin-top:64px;border-top:1px solid #1f2330;position:relative}
+.pro-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#8b5cf6)}
+.foot-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
+@media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid .about{grid-column:1/-1}}
+.pro-footer h4{color:#fff;font-size:11px;font-weight:800;margin:0 0 14px;letter-spacing:.08em}
+.pro-footer a{display:block;color:#9ca3af;text-decoration:none;font-size:12.8px;margin:9px 0}
+.pro-footer p{font-size:12.5px;line-height:1.7}
+.foot-bottom{border-top:1px solid #1f2330;margin-top:32px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;max-width:1100px;margin-inline:auto}
+</style>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob1"></div><div class="blob2"></div></div>
 
 <nav class="site-header">
 <div class="logo-wrap">
-<div class="icon-btn" id="openLeft" title="All Tools">
-  <div class="dots-grid dots-3">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-</div>
-<div class="logo-wrap" style="gap:8px"><a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit"><img src="images/logo.jpeg" class="logo-mark" alt="KaagazPro"><div class="logo-text">Kaagaz<span>Pro</span></div></a></div>
+<div class="icon-btn" id="openLeft" title="All Tools"><div class="dots-grid dots-3"><span></span><span></span><span></span></div></div>
+<a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit"><img src="images/logo.jpeg" class="logo-mark" alt="KaagazPro"><div class="logo-text">Kaagaz<span>Pro</span></div></a>
 </div>
 <div class="icon-btn" id="openRight" title="Menu">☰</div>
 </nav>
 
 <div id="leftDrawer"><div class="left-box"><div class="drawer-head"><h4 class="drawer-title">ALL TOOLS</h4><span id="closeLeft" class="drawer-close">×</span></div><div id="leftTools" style="padding:10px 0 16px"></div></div></div>
-<div id="rightDrawer"><div class="right-box"><div class="drawer-head"><h4 class="drawer-title">MENU</h4><span id="closeRight" class="drawer-close">×</span></div><div style="padding:10px 0 16px"><a class="d-link" href="index.html">Home</a><a class="d-link" href="about.html">About Us</a><a class="d-link" href="contact.html">Contact Us</a><a class="d-link" href="privacy-policy.html">Privacy Policy</a><a class="d-link" href="terms.html">Terms & Conditions</a><a class="d-link" href="disclaimer.html">Disclaimer</a></div></div></div>
+<div id="rightDrawer"><div class="right-box"><div class="drawer-head"><h4 class="drawer-title">MENU</h4><span id="closeRight" class="drawer-close">×</span></div><div style="padding:10px 0 16px">
+<a class="d-link" href="index.html">Home</a>
+<a class="d-link" href="kaagaz-info/">Kaagaz Info</a>
+<a class="d-link" href="saathi.html">Sarkari Saathi</a>
+<a class="d-link" href="about.html">About Us</a>
+<a class="d-link" href="contact.html">Contact Us</a>
+<a class="d-link" href="privacy-policy.html">Privacy Policy</a>
+<a class="d-link" href="terms.html">Terms &amp; Conditions</a>
+<a class="d-link" href="disclaimer.html">Disclaimer</a>
+</div></div></div>
 
-    <div class="page">
-        <span class="badge">⚠️ Legal Information • Effective Date: 13 Sep 2026</span>
-        <h1>Disclaimer</h1>
-        <p style="color:#64748b;font-size:12.5px;margin-top:4px">Website: KaagazPro.co.in • Contact: viscosity315@gmail.com • Location: Kanpur, UP, India</p>
+<div class="page">
+<span class="badge">⚠️ Please read before you rely on this site</span>
+<h1>Disclaimer</h1>
+<p class="meta"><b>Last updated:</b> 1 January 2027<br><b>Website:</b> https://kaagazpro.co.in<br><b>Contact:</b> viscosity315@gmail.com</p>
 
-        <div class="warn"><b>Important:</b> All tools on KaagazPro run 100% in your browser. We do not store, upload or view your files. Use the tools at your own discretion and always verify output before using it for official purposes.</div>
+<div class="warn"><b>KaagazPro is not a government website.</b> We are not affiliated with, endorsed by, or connected to the Government of India, any state government, UIDAI, the Election Commission, or any recruitment board or department. We only explain procedures in simple language and link to the official portal where the work is actually done. Always confirm dates, fees and eligibility on that official portal before you act.</div>
 
-        <h2>1. General Purpose</h2>
-        <p>KaagazPro is a collection of free, browser-based utilities for everyday document needs such as image resizing, compression, PDF conversion, calculators and photo editing. All information and tools are provided in good faith for general utility only. While we strive to keep tools accurate and updated, we do not make any warranty about completeness, reliability or accuracy.</p>
+<h2>1. Information on Kaagaz Info and Sarkari Saathi</h2>
+<p>Pages on Kaagaz Info and Sarkari Saathi describe how to obtain or correct documents such as Aadhaar, ration card, voter ID and certificates, and summarise government job notifications, admit cards, results and welfare schemes.</p>
+<ul>
+<li>This information is collected from official announcements and department websites and is written in good faith, but government rules, fees, eligibility conditions and last dates change, sometimes at short notice and sometimes differently in each state and district.</li>
+<li>We cannot guarantee that every date, fee, document list or eligibility condition on this site is current at the moment you read it.</li>
+<li>Where a date or fee has not been officially confirmed, we say so on the page rather than present a guess as fact.</li>
+<li>The official notification or portal is always the final authority. If anything on KaagazPro differs from the official source, follow the official source.</li>
+</ul>
+<p>Do not miss a deadline, pay a fee, or decide that you are eligible or ineligible based only on this website.</p>
 
-        <h2>2. No Guarantee on Output</h2>
-        <p>Our tools use client-side technologies like HTML5 Canvas and JavaScript PDF libraries. Results may vary based on your original file:</p>
-        <ul>
-            <li>Exact file size like 20KB, 50KB, 100KB is targeted on best-effort basis and depends on image content. Some images may need quality adjustment.</li>
-            <li>Image quality after compression depends on original format, resolution and complexity.</li>
-            <li>PDF conversions preserve content as best as possible but complex layouts may change.</li>
-            <li>We do not guarantee that output will be accepted by any third-party portal, government form, university or employer. Please check their specific requirements.</li>
-        </ul>
+<h2>2. We cannot act on your behalf</h2>
+<p>KaagazPro does not submit applications, book appointments, check the status of your ration card, certificate or application, or contact any department for you. We have no access to government records. Any person claiming to do these things in our name, or asking for money or an OTP to do so, is not connected with us.</p>
 
-        <h2>3. Browser-Based Processing & Privacy</h2>
-        <p>All processing happens offline inside your browser. Your files never leave your device, are never uploaded to our server, and are never stored by us. Because of this, we cannot recover your files. You are solely responsible for keeping backup copies of your original and processed files.</p>
+<h2>3. Document tools and their output</h2>
+<p>Our tools, including photo and signature resizing, image compression, background removal, and PDF conversion and merging, run in your browser. Results depend on the file you provide.</p>
+<ul>
+<li>A target size such as 20KB or 50KB is approached as closely as the image allows. Some images cannot reach a very small size without a visible loss of quality.</li>
+<li>Compression and conversion may change image quality, colours or document layout.</li>
+<li>We do not guarantee that a file produced here will be accepted by any government portal, university, employer or other organisation. Each of them sets its own requirements for size, dimensions, format and background.</li>
+<li>Always open and check the final file yourself before submitting it, and keep a copy of your original.</li>
+</ul>
 
-        <h2>4. No Professional, Legal or Official Advice</h2>
-        <p>KaagazPro does not provide legal, financial, academic or government-related advice. Tools like GST Calculator, EMI Calculator, Age Calculator, Attendance Calculator provide estimates for informational purposes only. For official decisions, consult a qualified professional or official source.</p>
+<h2>4. Your files</h2>
+<p>Files you select in our tools are processed on your own device and are not uploaded to our server, so we cannot see, store or recover them. You are responsible for keeping backup copies of your original and processed files. See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
 
-        <h2>5. Third-Party Links and Ads</h2>
-        <p>Our site may show advertisements via Google AdSense and may contain links to external sites for your convenience. We have no control over content, privacy policies or practices of third-party sites and we are not responsible for them. Clicking external links is at your own risk.</p>
+<h2>5. No professional advice</h2>
+<p>Nothing on KaagazPro is legal, financial, tax, medical or professional advice. Calculators on this site, such as age, EMI, GST or attendance calculators, produce estimates for general information only. For a decision that affects your money, your application or your rights, consult the concerned department or a qualified professional.</p>
 
-        <h2>6. User Responsibility</h2>
-        <p>You agree that:</p>
-        <ul>
-            <li>You will not upload or process illegal, copyrighted without permission, or harmful content.</li>
-            <li>You are responsible for ensuring you have rights to use the files you process.</li>
-            <li>You will verify the final file before using it for any official submission.</li>
-        </ul>
+<h2>6. Names and trademarks</h2>
+<p>Names of government departments, schemes, examinations and organisations are used on this site only to identify and describe them. They belong to their respective owners. Their use here does not imply any association with or endorsement of KaagazPro.</p>
 
-        <h2>7. Limitation of Liability</h2>
-        <p>To the fullest extent permitted by law, KaagazPro, its owner and contributors shall not be liable for any direct, indirect, incidental or consequential damages arising from use or inability to use our tools, including but not limited to loss of data, rejection of forms, or financial loss.</p>
+<h2>7. External links and advertisements</h2>
+<p>This site links to official government portals, to our WhatsApp channel, and displays advertisements through Google AdSense. We do not control the content, availability or privacy practices of external websites, and a link is not an endorsement of everything on that site. Advertisements are served by third parties; we do not choose individual advertisements and are not responsible for the products or claims in them. Please check the address of any website before entering personal details or making a payment.</p>
 
-        <h2>8. Changes to Tools and Disclaimer</h2>
-        <p>We may update, add or remove tools and update this Disclaimer at any time without prior notice. Continued use of the website after changes means you accept the updated Disclaimer.</p>
+<h2>8. Your responsibility</h2>
+<ul>
+<li>Use only files that you own or have permission to use.</li>
+<li>Do not use this site to create, alter or submit a false, forged or misleading document. Doing so is an offence, and the responsibility is entirely yours.</li>
+<li>Verify every date, fee and requirement on the official portal before acting.</li>
+<li>Never share your Aadhaar number, OTP, password or bank details with anyone, including anyone claiming to represent KaagazPro.</li>
+</ul>
 
-        <h2>9. Contact for Concerns</h2>
-        <p>If you have any questions about this Disclaimer or find any tool giving incorrect results, please contact us. We genuinely try to fix issues quickly.</p>
-        
-        <div class="info-box"><b>Email:</b> viscosity315@gmail.com<br><b>Website:</b> https://kaagazpro.co.in<br><b>Location:</b> Kanpur, Uttar Pradesh, India<br><b>Project Type:</b> Free, privacy-first, offline tools built for students and professionals</div>
+<h2>9. Limitation of liability</h2>
+<p>KaagazPro is provided free of charge and on an "as is" basis, without warranties of any kind. To the fullest extent permitted by law, the operator of KaagazPro shall not be liable for any loss or damage arising from the use of, or inability to use, this website, including a missed deadline, a rejected application or form, a fee paid in error, or loss of data.</p>
 
-        <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;margin-top:20px;background:#111827;color:#fff;padding:11px 18px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)">← Back to Home</a>
-    </div>
+<h2>10. Corrections</h2>
+<p>If you find information on this site that is wrong or out of date, please tell us through the <a href="contact.html">contact page</a> with a link to the page. Corrections are treated as a priority, because people act on what is written here.</p>
+
+<h2>11. Changes to this disclaimer</h2>
+<p>We may update this page as the site grows. The date at the top shows when it was last revised, and continued use of the site means you accept the current version.</p>
+
+<div class="info-box">
+<b>Operator:</b> Harsh Pandey, KaagazPro<br>
+<b>Email:</b> <a href="mailto:viscosity315@gmail.com">viscosity315@gmail.com</a><br>
+<b>Contact page:</b> <a href="contact.html">kaagazpro.co.in/contact.html</a><br>
+<b>Location:</b> Uttar Pradesh, India
+</div>
+
+<a href="index.html" style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;background:#111827;color:#fff;padding:11px 18px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:700">← Back to Home</a>
+</div>
 
 <footer class="pro-footer">
 <div class="foot-grid">
-<div class="about"><div style="display:flex;align-items:center;gap:8px;font-weight:800;color:#fff"><img src="images/logo.jpeg" style="height:24px;border-radius:6px"> KaagazPro</div><p>KaagazPro is an offline-first toolkit. Files are processed in your browser, not uploaded. Designed to be simple, private and useful for everyone.</p><p style="margin-top:10px;color:#fff;font-weight:600">Made with care in India</p></div>
-<div><h4>PRODUCT</h4><a href="index.html">Home</a><a href="index.html#toolGrid">All Tools</a><a href="index.html#faq">FAQ</a></div>
-<div><h4>RESOURCES</h4><a href="tools/jpg-to-pdf/">JPG to PDF</a><a href="tools/pdf-to-jpg/">PDF to JPG</a><a href="tools/compressor.html">Compressor</a><a href="tools/resize.html">Resize to KB</a></div>
-<div><h4>COMPANY</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></div>
+<div class="about"><div style="display:flex;align-items:center;gap:8px;font-weight:800;color:#fff"><img src="images/logo.jpeg" style="height:24px;border-radius:6px" alt="KaagazPro"> KaagazPro</div><p>Free document tools and clear guidance in Hindi. Wherever possible, your files are processed in your browser and are never uploaded.</p></div>
+<div><h4>EXPLORE</h4><a href="index.html">Document Tools</a><a href="kaagaz-info/">Kaagaz Info</a><a href="saathi.html">Sarkari Saathi</a></div>
+<div><h4>POPULAR TOOLS</h4><a href="tools/resize.html">Resize Photo to KB</a><a href="tools/compressor.html">Image Compressor</a><a href="tools/jpg-to-pdf/">JPG to PDF</a><a href="tools/pdf-to-jpg/">PDF to JPG</a></div>
+<div><h4>COMPANY</h4><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a></div>
 </div>
-<div class="foot-bottom"><span>© 2026 KaagazPro</span><span>Private by design • Files stay on your device</span></div>
+<div class="foot-bottom"><span>© 2027 KaagazPro. All rights reserved.</span><span>KaagazPro is not a government website.</span></div>
 </footer>
 
 <script>
-const tools=[
- {name:"Resize Photo to KB",link:"tools/resize.html",icon:"🖼️"},
- {name:"Smart Compressor",link:"tools/compressor.html",icon:"⚡"},
- {name:"JPG to PDF",link:"tools/jpg-to-pdf/",icon:"📄"},
- {name:"Merge PDF / Images",link:"tools/merge-pdf.html",icon:"🔗"},
- {name:"PDF to JPG",link:"tools/pdf-to-jpg/",icon:"🖼️"},
- {name:"Passport Photo Maker",link:"tools/passport.html",icon:"👤"},
-];
-const leftTools=document.getElementById('leftTools');
-leftTools.innerHTML=tools.map(t=>`<a class="d-tool" href="${t.link}"><span>${t.icon}</span> ${t.name}</a>`).join('');
+const tools=[{name:"Resize Photo to KB",link:"tools/resize.html",icon:"🖼️"},{name:"Smart Compressor",link:"tools/compressor.html",icon:"⚡"},{name:"JPG to PDF",link:"tools/jpg-to-pdf/",icon:"📄"},{name:"Merge PDF / Images",link:"tools/merge-pdf.html",icon:"🔗"},{name:"PDF to JPG",link:"tools/pdf-to-jpg/",icon:"🖼️"},{name:"Kaagaz Info",link:"kaagaz-info/",icon:"🪪"},{name:"Sarkari Saathi",link:"saathi.html",icon:"🏛️"}];
+document.getElementById('leftTools').innerHTML=tools.map(t=>`<a class="d-tool" href="${t.link}"><span>${t.icon}</span> ${t.name}</a>`).join('');
 const leftDrawer=document.getElementById('leftDrawer'),rightDrawer=document.getElementById('rightDrawer');
 document.getElementById('openLeft').onclick=()=>leftDrawer.style.display='block';
 document.getElementById('closeLeft').onclick=()=>leftDrawer.style.display='none';
-leftDrawer.onclick=e=>{if(e.target.id==='leftDrawer') leftDrawer.style.display='none'};
+leftDrawer.onclick=e=>{if(e.target.id==='leftDrawer')leftDrawer.style.display='none'};
 document.getElementById('openRight').onclick=()=>rightDrawer.style.display='block';
 document.getElementById('closeRight').onclick=()=>rightDrawer.style.display='none';
-rightDrawer.onclick=e=>{if(e.target.id==='rightDrawer') rightDrawer.style.display='none'};
+rightDrawer.onclick=e=>{if(e.target.id==='rightDrawer')rightDrawer.style.display='none'};
 </script>
 </body>
 </html>
