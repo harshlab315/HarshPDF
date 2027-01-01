@@ -13,7 +13,6 @@ html,body{width:100%;overflow-x:hidden}
 body{font-family:'Inter',system-ui,sans-serif;color:#0f172a;background:#f8f9ff}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 300px at 10% 0%,rgba(79,70,229,.10),transparent 60%),radial-gradient(600px 300px at 90% 10%,rgba(6,182,214,.10),transparent 60%),radial-gradient(700px 400px at 50% 100%,rgba(139,92,246,.07),transparent 60%),linear-gradient(180deg,#f8f9ff,#fff)}
 a{text-decoration:none;color:inherit}
-/* HEADER - homepage jaisa */
 .header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(79,70,229,.12)}
 .header-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:62px;padding:8px 16px;gap:12px;flex-wrap:wrap}
 @media(min-width:980px){.header-in{padding:8px 24px;flex-wrap:nowrap}}
@@ -26,12 +25,11 @@ a{text-decoration:none;color:inherit}
 @media(min-width:980px){.h-search{order:0;width:auto;flex:1;max-width:420px}}
 .h-search:focus-within{border-color:#a5b4fc;box-shadow:0 0 0 4px #eef2ff}
 .h-search input{border:0;background:transparent;outline:none;width:100%;font-size:13.5px;font-weight:600;font-family:'Inter';color:#0f172a}
-.nav{display:flex;gap:6px}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a{padding:9px 14px;border-radius:20px;font-size:13px;font-weight:700;color:#334155;background:#fff;border:1px solid #e6e8ef}
 .nav a.active{background:#111827;color:#fff;border-color:#111827}
 .nav a.tele-nav{background:#25D366;color:#fff;border-color:#25D366}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
-/* HERO */
 .hero{background:linear-gradient(135deg,#111827,#312e81 60%,#4338ca);color:#fff;border-radius:26px;padding:30px 20px 22px;text-align:center;box-shadow:0 20px 45px rgba(49,46,129,.25);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#22c55e)}
 @media(min-width:980px){.hero{padding:42px 24px 28px}}
@@ -46,7 +44,6 @@ a{text-decoration:none;color:inherit}
 .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 10px}
 .stat b{font-family:'Plus Jakarta Sans';font-size:22px;display:block}
 .stat span{font-size:10.5px;color:#cbd5e1;font-weight:700;letter-spacing:.04em}
-/* TRENDING */
 .trend-box{background:linear-gradient(135deg,#fff7ed,#fef2f2,#eef2ff);border:1px solid #fed7aa;border-radius:22px;padding:20px 16px;margin-top:16px}
 @media(min-width:980px){.trend-box{padding:22px}}
 .trend-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
@@ -60,13 +57,20 @@ a{text-decoration:none;color:inherit}
 .trend-card b{font-size:13.5px;line-height:1.4;display:block}
 .trend-card small{color:#64748b;font-size:11.5px;display:block;margin-top:4px;line-height:1.45}
 .trend-card .go{background:#0f172a;color:#fff;padding:9px 13px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
-/* TABS */
+/* TRENDING */
+@media(max-width:719px){
+.trend-box{padding:16px 0 16px 16px}
+.trend-head{padding-right:16px}
+.trend-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 16px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trend-grid::-webkit-scrollbar{display:none}
+.trend-card{flex:0 0 84%;scroll-snap-align:start;min-height:92px}
+.trend-card b{font-size:14px}
+}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 @media(min-width:980px){.tabs{justify-content:center;flex-wrap:wrap;overflow:visible}}
 .tab{white-space:nowrap;padding:10px 17px;border-radius:20px;border:1px solid #e6e8ef;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:'Inter';color:#475569}
 .tab.active{background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff;border-color:#111827}
-/* LIST BOXES */
 .main-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:12px}
 @media(min-width:860px){.main-grid{grid-template-columns:1fr 1fr}}
 .box{background:#fff;border:1px solid #e6e8ef;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(15,23,42,.04)}
@@ -87,7 +91,6 @@ a{text-decoration:none;color:inherit}
 .btn{flex-shrink:0;color:#fff;padding:9px 13px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .form .btn{background:#2563eb}.admit .btn{background:#d97706}.result .btn{background:#16a34a}.scheme .btn{background:#db2777}.syllabus .btn{background:#7c3aed}.answerkey .btn{background:#0891b2}
 .show-more{width:100%;background:#0f172a;color:#fff;border:0;padding:12px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:'Inter'}
-/* SECTIONS */
 .section{background:#fff;border:1px solid #e6e8ef;border-radius:22px;padding:24px 18px;margin-top:16px}
 @media(min-width:980px){.section{padding:30px 26px}}
 .sec-head{text-align:center;max-width:640px;margin:0 auto 22px}
@@ -133,7 +136,6 @@ a{text-decoration:none;color:inherit}
 .fb-box input{width:100%;padding:12px;border:1.5px solid #e2e8f0;border-radius:12px;margin-top:10px;font-size:13.5px;outline:none;font-family:'Inter'}
 .fb-box input:focus{border-color:#a5b4fc}
 .fb-box button{width:100%;background:#0f172a;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:700;font-size:14px;margin-top:12px;cursor:pointer;font-family:'Inter'}
-/* FOOTER - homepage wala */
 .footer{background:linear-gradient(180deg,#0f1117,#151525);color:#9ca3af;margin-top:36px;position:relative}
 .footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#4f46e5,#06b6d4,#8b5cf6)}
 .footer-in{max-width:1100px;margin:0 auto;padding:40px 18px 16px}
@@ -151,14 +153,14 @@ a{text-decoration:none;color:inherit}
 <div class="header"><div class="header-in">
 <div class="logo"><div class="logo-icon">SS</div><div><b>Sarkari <span>Saathi</span></b><small>BY KAAGAZPRO • VERIFIED</small></div></div>
 <div class="h-search"><span style="margin-right:8px">🔍</span><input id="topSearch" placeholder="Search form, result, admit card, syllabus..."></div>
-<div class="nav"><a href="index.html">Home</a><a href="saathi.html" class="active">Sarkari Saathi</a><a href="https://whatsapp.com/channel/0029VbEYK4QGJP89tYJYkC3M" target="_blank" class="tele-nav">📣 WhatsApp</a></div>
+<div class="nav"><a href="index.html">Home</a><a href="saathi.html" class="active">Sarkari Saathi</a><a href="kaagaz-info/">Kaagaz Info</a><a href="https://whatsapp.com/channel/0029VbEYK4QGJP89tYJYkC3M" target="_blank" class="tele-nav">📣 WhatsApp</a></div>
 </div></div>
 
 <div class="wrap">
 <div class="hero">
 <h1>Sarkari Updates,<br><span>Verified & On Time.</span></h1>
 <p>Every opportunity, at the right time - in one place.<br>No fake news. Only official government links.</p>
-<div><span class="live"><span class="dot"></span>LIVE UPDATES • TODAY</span></div>
+<div><span class="live"><span class="dot"></span>LIVE UPDATES • 1 JAN 2027</span></div>
 <div class="stats">
 <div class="stat"><b id="c1">0</b><span>LIVE FORMS</span></div>
 <div class="stat"><b id="c2">0</b><span>ADMIT CARDS</span></div>
@@ -168,10 +170,10 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <div class="trend-box"><div class="trend-head"><b>🔥 Trending This Week</b><span>CLICK TO OPEN</span></div><div class="trend-grid">
-<div class="trend-card" onclick="window.location.href='sarkari-saathi/cm-kamal-yojana.html'"><div><b>CM Kamal Yojana - ₹10,000 First Instalment Out</b><small>3 Crore+ Registration • Form Still Open • Check Status</small></div><span class="go">Open →</span></div>
+<div class="trend-card" onclick="openTrend('UP Police SI Bharti')"><div><b>UP Police SI 2026 - 1,668 Posts</b><small>Graduate • Last Date: 4 Jan 2027 • Sirf 3 Din Bache</small></div><span class="go">Open →</span></div>
 <div class="trend-card" onclick="openTrend('UP Police Constable')"><div><b>UP Police Constable 2026 - 2,954 Posts</b><small>12th Pass • Last Date: 10 Jan 2027</small></div><span class="go">Open →</span></div>
-<div class="trend-card" onclick="openTrend('UP Police SI')"><div><b>UP Police SI 2026 - 1,668 Posts</b><small>Graduate • Last Date: 4 Jan 2027 • Jaldi Karein</small></div><span class="go">Open →</span></div>
-<div class="trend-card" onclick="openTrend('SSC GD Result')"><div><b>SSC GD Result 2026 Declared</b><small>PET / PST Next • Check Your Result Now</small></div><span class="go">Open →</span></div>
+<div class="trend-card" onclick="openTrend('RRB NTPC UG')"><div><b>RRB NTPC UG Admit Card 2026 Out</b><small>CBT 1 Exam: 2 to 11 Jan 2027 • Download Now</small></div><span class="go">Open →</span></div>
+<div class="trend-card" onclick="window.location.href='sarkari-saathi/cm-kamal-yojana.html'"><div><b>CM Kamal Yojana - ₹10,000 First Instalment Out</b><small>3 Crore+ Registration • Form Still Open • Check Status</small></div><span class="go">Open →</span></div>
 </div></div>
 
 <div class="tabs">
@@ -227,33 +229,40 @@ a{text-decoration:none;color:inherit}
 
 <div class="footer"><div class="footer-in"><div class="f-grid">
 <div class="about"><div style="display:flex;gap:10px;align-items:center"><div style="width:36px;height:36px;background:linear-gradient(135deg,#4f46e5,#06b6d4);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:12px">SS</div><b style="color:#fff;font-size:17px">Sarkari Saathi</b></div><p>Sarkari updates, verified & on time.<br>Every opportunity, at the right time - in one place.<br><br>A free initiative by KaagazPro for students and job seekers across India.</p></div>
-<div><h3>QUICK LINKS</h3><a href="index.html">Home</a><a href="saathi.html">Sarkari Saathi</a><a href="saathi.html?cat=form">Latest Forms</a><a href="saathi.html?cat=result">Results</a><a href="saathi.html?cat=syllabus">Syllabus</a><a href="saathi.html?cat=answerkey">Answer Key</a></div>
+<div><h3>QUICK LINKS</h3><a href="index.html">Home</a><a href="saathi.html">Sarkari Saathi</a><a href="kaagaz-info/">Kaagaz Info</a><a href="saathi.html?cat=form">Latest Forms</a><a href="saathi.html?cat=result">Results</a><a href="saathi.html?cat=syllabus">Syllabus</a></div>
 <div><h3>COMMUNITY</h3><a href="https://whatsapp.com/channel/0029VbEYK4QGJP89tYJYkC3M" target="_blank">WhatsApp Channel</a><a href="https://whatsapp.com/channel/0029VbEYK4QGJP89tYJYkC3M" target="_blank">Join Us</a><a href="#join">Share Feedback</a><a href="index.html">KaagazPro Tools</a></div>
 <div><h3>LEGAL</h3><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a></div>
-</div><div class="f-bottom"><span>© 2026 KaagazPro • Sarkari Saathi. All Rights Reserved.</span><span>Made with dedication in India • For Students</span></div></div></div>
+</div><div class="f-bottom"><span>© 2027 KaagazPro • Sarkari Saathi. All Rights Reserved.</span><span>Made with dedication in India • For Students</span></div></div></div>
 
 <script>
-/* ===== New form add ===== */
+/* ============================================
+   ROZ KA KAAM SIRF YAHAN HAI
+   Nayi line const DATA=[ ke theek neeche jodo.
+   Upar wali sabse pehle dikhegi.
+   Tarikh beet jaye to wo line hata do.
+   cat = form / admit / result / scheme /
+         syllabus / answerkey
+   Apna page hai to internal:true lagao.
+   ============================================ */
 const DATA=[
-{cat:"form",title:"Indian Navy SSC Officer Jan 2028 Batch - 270 Posts",date:"Form Start: 1 Jan 2027 • Last Date: 4 Feb 2027 • No Exam, No Fee",isNew:true,link:"sarkari-saathi/indian-navy-ssc-officer-2028.html",internal:true},{cat:"form",title:"UP Police Constable Bharti 2026 - 2,954 Posts",date:"Last Date: 10 Jan 2027 • 12th Pass • UP Police",isNew:true,link:"https://uppbpb.gov.in/"},
-{cat:"form",title:"UP Police SI Bharti 2026 - 1,668 Posts",date:"Last Date: 4 Jan 2027 • Graduate • UP Police",isNew:true,link:"https://uppbpb.gov.in/"},
+{cat:"admit",title:"SSC MTS & Havaldar Slot Selection - Last Date 2 Jan",date:"Slot Book: 2 Jan 2027 Tak • Verification: 4-9 Jan 2027 • SSC",isNew:true,link:"https://ssc.gov.in/"},
+{cat:"admit",title:"RRB NTPC UG Admit Card 2026 - CBT 1 Exam 2 to 11 Jan",date:"Exam: 2, 4, 5, 6, 7, 8, 9, 11 Jan 2027 • Admit Card 4 Din Pehle",isNew:true,link:"https://rrb.indianrailways.gov.in/"},
+{cat:"result",title:"UPSSSC PET Result 2026 Declared - Scorecard Download",date:"Declared: 31 Dec 2026 • Score 3 Saal Valid • UPSSSC",isNew:true,link:"https://upsssc.gov.in/"},
+{cat:"result",title:"UPSSSC JE Mechanical & Electrical Result 2026 - 37,762 Shortlisted",date:"Declared: 30 Dec 2026 • Mains Ke Liye Shortlist • UPSSSC",isNew:true,link:"https://upsssc.gov.in/"},
+{cat:"result",title:"RRB ALP CBT 1 Result 2026 Declared - CBT 2 Exam 2-3 Feb",date:"Result: 29 Dec 2026 • Scorecard 15 Din Tak • Railway",isNew:true,link:"https://rrb.indianrailways.gov.in/"},
+{cat:"form",title:"UP Police SI Bharti 2026 - 1,668 Posts",date:"Last Date: 4 Jan 2027 • Sirf 3 Din Bache • Graduate • UP Police",isNew:true,link:"https://uppbpb.gov.in/"},
+{cat:"form",title:"UP Police Constable Bharti 2026 - 2,954 Posts",date:"Last Date: 10 Jan 2027 • 12th Pass • UP Police",isNew:true,link:"https://uppbpb.gov.in/"},
+{cat:"form",title:"Indian Navy SSC Officer Jan 2028 Batch - 270 Posts",date:"Form Start: 1 Jan 2027 • Last Date: 4 Feb 2027 • No Exam, No Fee",isNew:true,link:"sarkari-saathi/indian-navy-ssc-officer-2028.html",internal:true},
 {cat:"form",title:"UP Police SI Confidential & ASI Clerk / Accounts 2026 - 151 Post",date:"Last Date: 17 Jan 2027 • UP Police",isNew:true,link:"sarkari-saathi/up-police-si-confidential-2026.html",internal:true},
 {cat:"form",title:"Eastern Railway Act Apprentice 2026-27 - 3,304 Posts",date:"Last Date: 21 Jan 2027 • 10th + ITI • No Written Exam",isNew:true,link:"https://www.rrcser.co.in/"},
-{cat:"form",title:"NABARD Grade A 2026 - 158 Posts",date:"Last Date: 11 Jan 2027 • Graduate • NABARD",isNew:true,link:"https://www.nabard.org/"},
-{cat:"form",title:"Bank of Maharashtra Generalist Officer 2026 - 500 Posts",date:"Last Date: 31 Dec 2026 • Jaldi Karein",isNew:true,link:"https://bankofmaharashtra.in/"},
-{cat:"form",title:"BPSC AEDO Recruitment 2026 - 935 Posts",date:"Last Date: 31 Dec 2026 • Graduate • Bihar",isNew:true,link:"https://bpsc.bihar.gov.in/"},
-{cat:"form",title:"UKSSSC Constable & Forest Guard 2026 - 1,694 Posts",date:"Last Date: 30 Dec 2026 • 12th Pass • Uttarakhand",isNew:true,link:"https://sssc.uk.gov.in/"},
-{cat:"form",title:"BHEL Trainee Recruitment 2026 - 415 Post",date:"Last Date: 28 Dec 2026 • BHEL",isNew:true,link:"https://www.bhel.com/"},
-{cat:"form",title:"UIIC Assistant Recruitment 2026 - 400 Posts",date:"Form Start: 26 Dec 2026 • Last Date: 14 Jan 2027",isNew:true,link:"https://uiic.co.in/"},
-{cat:"admit",title:"IBPS Clerk Mains Admit Card 2026",date:"Exam: 27 Dec 2026 • Download Now",isNew:true,link:"https://www.ibps.in/"},
-{cat:"admit",title:"HTET Admit Card 2026 - Exam 26-27 Dec",date:"Admit Card Out • Haryana Board",isNew:true,link:"https://bseh.org.in/"},
-{cat:"admit",title:"CISF Paramedical Staff Admit Card 2026",date:"Exam: 26 Dec 2026 • CISF",isNew:true,link:"https://cisfrectt.cisf.gov.in/"},
-{cat:"admit",title:"UP Board 10th / 12th Admit Card 2026",date:"Exam: Feb 2026 • UPMSP",isNew:false,link:"https://upmsp.edu.in/"},
-{cat:"result",title:"SSC GD Result 2026 Declared - PET/PST Next",date:"Declared: 24 Dec 2026 • SSC",isNew:true,link:"https://ssc.gov.in/"},
-{cat:"result",title:"SSC Stenographer Result 2026 Declared",date:"Declared: 23 Dec 2026 • SSC",isNew:true,link:"https://ssc.gov.in/"},
-{cat:"result",title:"Delhi Police Constable Final Result 2026",date:"Declared • 6,907 Selected • SSC",isNew:true,link:"https://ssc.gov.in/"},
-{cat:"result",title:"UPSSSC Lekhpal Final Result 2026",date:"Declared • 7,890 Selected • UPSSSC",isNew:true,link:"https://upsssc.gov.in/"},
-{cat:"result",title:"RRB NTPC Graduate Final Result 2026",date:"Declared • Railway",isNew:true,link:"https://www.rrbapply.gov.in/"},
+{cat:"form",title:"UIIC Assistant Recruitment 2026 - 400 Posts",date:"Last Date: 14 Jan 2027 • Graduate",isNew:true,link:"https://uiic.co.in/"},
+{cat:"form",title:"NABARD Grade A 2026 - 158 Posts",date:"Last Date: 11 Jan 2027 • Graduate • NABARD",isNew:false,link:"https://www.nabard.org/"},
+{cat:"admit",title:"UP Board 10th / 12th Admit Card 2027",date:"Exam: Feb 2027 • UPMSP",isNew:false,link:"https://upmsp.edu.in/"},
+{cat:"result",title:"SSC GD Result 2026 Declared - PET/PST Next",date:"Declared: 24 Dec 2026 • SSC",isNew:false,link:"https://ssc.gov.in/"},
+{cat:"result",title:"SSC Stenographer Result 2026 Declared",date:"Declared: 23 Dec 2026 • SSC",isNew:false,link:"https://ssc.gov.in/"},
+{cat:"result",title:"Delhi Police Constable Final Result 2026",date:"Declared • 6,907 Selected • SSC",isNew:false,link:"https://ssc.gov.in/"},
+{cat:"result",title:"UPSSSC Lekhpal Final Result 2026",date:"Declared • 7,890 Selected • UPSSSC",isNew:false,link:"https://upsssc.gov.in/"},
+{cat:"result",title:"RRB NTPC Graduate Final Result 2026",date:"Declared • Railway",isNew:false,link:"https://www.rrbapply.gov.in/"},
 {cat:"scheme",title:"CM Kamal Yojana - ₹10,000 First Instalment Out, Form Still Open",date:"₹20,000 Total • UP Women 18-60 • Check Status",isNew:true,link:"sarkari-saathi/cm-kamal-yojana.html",internal:true},
 {cat:"scheme",title:"PM Awas Yojana 2026 - New List Released",date:"List Out • PMAY",isNew:false,link:"https://pmaymis.gov.in/"},
 {cat:"scheme",title:"Kanya Sumangala Yojana - Benefit of ₹15,000",date:"Apply Online • UP Govt",isNew:false,link:"https://mksy.up.gov.in/"},
